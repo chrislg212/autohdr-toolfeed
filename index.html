@@ -26,14 +26,16 @@
   </style>
   <!-- After a change here, put the new hash in the policy above; with a wrong one Home opens dark. -->
   <script>if(/^(#\/home)?$/.test(location.hash)&&!/"signedIn":false|"reduceMotion":true/.test(localStorage["autohdr-account"]))document.documentElement.dataset.first=""</script>
-  <!-- Every page needs these two; start.js adds them. -->
+  <!-- Every page needs these; start.js adds them. -->
   <link rel="preload" as="style" href="editor-base.css">
+  <link rel="preload" as="style" href="editor.css">
   <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="editor.js">
   <script src="demo-hint.js" defer></script>
   <script src="start.js" defer></script>
 </head>
 <body class="relative flex min-h-full flex-col">
-  <div id="demo-hint" role="tooltip" hidden>Disabled for demo UI</div>
+  <div id="demo-hint" role="tooltip" hidden>Not available here</div>
   <div id="editor"><div id="first"><div><img src="home/ember-raw.webp" alt="" loading="lazy"></div><h1>Turn listing photos into finished photos and videos.</h1></div></div>
 </body>
 </html>
