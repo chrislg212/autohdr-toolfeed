@@ -11,7 +11,6 @@ window.LINKS = {
 window.MORE = {
   contact: '', // 'mailto:…' or a link; shown as "Contact" on the front page and at the end of the story
   about: '', // one short line about him, in his own words
-  pricingStory: false, // the seventh decision; needs story/7-pricing-before-desktop.jpg and -phone.jpg
 };
 // Preview on this computer only: index.html?all shows all six places with stand-ins.
 if (/[?&]all\b/.test(location.search) && /^(localhost|127\.0\.0\.1|)$/.test(location.hostname)) {
@@ -21,5 +20,4 @@ if (/[?&]all\b/.test(location.search) && /^(localhost|127\.0\.0\.1|)$/.test(loca
   LINKS.portfolio ||= 'https://christophergamboa.com';
   MORE.contact ||= '#contact';
   MORE.about ||= 'One short line about Christopher goes here.';
-  MORE.pricingStory = true;
 }
