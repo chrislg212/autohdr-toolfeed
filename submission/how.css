@@ -49,6 +49,7 @@
   .turn { margin-top: 18px; } .turn .cmp { width: 100%; height: auto; }
 }
 @media (width >= 900px) {
+  .says .small { display: none; }
   .decide { display: grid; grid-template-columns: minmax(290px, 30vw) 1fr; column-gap: 4vw; padding: 0 var(--edge); }
   .decide article { grid-column: 1; min-height: 84svh; display: flex; flex-direction: column; justify-content: center; }
   .decide h3 { font-size: clamp(30px, 3vw, 54px); line-height: 1.06; margin-bottom: 20px; }
@@ -58,12 +59,13 @@
   .sheet .cmp.near { display: block; } .sheet .cmp.on { opacity: 1; z-index: 1; pointer-events: auto; } .sheet .cmp.held { transition: none; }
 }
 @media (width < 900px) {
+  .says .big { display: none; }
   .how::before { content: ""; position: sticky; z-index: 4; top: 0; display: block; height: 84px; margin-bottom: -84px; background: linear-gradient(rgb(16 30 34) 58%, transparent); pointer-events: none; }
   .sheet { display: none; }
   .decide { padding: 40px var(--edge) 0; }
   .decide article { padding-top: 76px; max-width: 560px; margin: 0 auto; }
   .decide h3 { font-size: 34px; line-height: 1.06; }
-  .decide .cmp { margin: 22px auto 14px; width: min(78%, 300px); aspect-ratio: 1170 / 2112; } .decide .cmp.wide { width: 100%; aspect-ratio: 2736 / 1664; }
+  .decide .cmp { margin: 22px auto 14px; width: min(78%, 300px); aspect-ratio: 1170 / 2112; }
 }
 
 .how footer .me { max-width: none; padding: 0; margin: 14px 0 0; }

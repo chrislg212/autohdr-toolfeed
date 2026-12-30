@@ -28,7 +28,7 @@ window.HUB = (() => {
   async function flight(id, from, { back = false, ms = 640, live = null } = {}) {
     const layer = document.createElement('div'); layer.className = 'flight';
     const face = !open && front.copy(id); // what the small screen shows right now
-    if (face) layer.append(face);
+    if (face) layer.append(face); else if (back) layer.classList.add('clear');
     let page = live, img = null;
     if (!live || !live.drawn) { img = new Image(); img.src = shot(id, back); img.alt = ''; await img.decode().catch(() => {}); }
     if (!live) { page = document.createElement('div'); page.className = 'arrive'; page.append(img); layer.append(page); }
@@ -103,10 +103,12 @@ window.HUB = (() => {
   async function home() { // Back, from the website inside this page
     clearInterval(follow); document.title = title; document.documentElement.classList.remove('inside'); document.querySelector('main').inert = false; frame.inert = true;
     front.back('website');
-    if (!calm.matches) await flight('website', front.from(), { back: true, ms: 560, live: frame });
+    const a = reopen();
+    if (a) { frame.hidePopover?.(); frame.showPopover?.(); } // the website stays above the story until it has shrunk
+    if (!calm.matches) await flight('website', from(a), { back: true, ms: 560, live: frame });
     frame.classList.remove('in'); frame.hidePopover?.(); mark();
     const w = frame.firstChild.contentWindow; if (!/^(#\/home)?$/.test(w.location.hash)) w.location.replace('#/home'); // the picture shows Home, so the next visit starts there
-    links.find(l => l.dataset.go === 'website')?.focus({ preventScroll: true, focusVisible: false });
+    (a || links.find(l => l.dataset.go === 'website'))?.focus({ preventScroll: true, focusVisible: false });
   }
 
   // The next page's picture is ready before anyone presses.
@@ -131,28 +133,40 @@ window.HUB = (() => {
   links.filter(a => a.dataset.go === 'website').forEach(a => ['pointerenter', 'focus', 'touchstart'].forEach(e => a.addEventListener(e, () => settled && warm(), { passive: true })));
 
   let leaving = false, front = {};
+  const from = a => open && a ? { ...box(a), round: 40 } : front.from();
+  // Left from inside a story: open it again with the pressed button at the same height. Returns that button.
+  function reopen() {
+    const s = history.state; if (!s?.panel || !s.hub) return;
+    source ||= links.find(l => '#' + l.dataset.go === location.hash && !l.closest('dialog'));
+    if (!open) show(location.hash.slice(1), true);
+    const a = open.querySelector(`[data-go="${s.hub}"]`);
+    open.scrollTop += a.getBoundingClientRect().top - s.y;
+    return a;
+  }
   const mark = (id, url) => { const { hub, ...rest } = history.state || {}; history.replaceState(id ? { ...rest, hub: id } : rest, '', url); };
   async function leave(a, id) {
     if (leaving) return; leaving = true;
-    const from = open ? { ...box(a), round: 40 } : front.from(), here = location.pathname + location.search;
+    const start = from(a), here = location.pathname + location.search + (open ? location.hash : '');
+    if (open) history.replaceState({ ...history.state, y: a.getBoundingClientRect().top }, '');
     if (inside(id)) {
       if (!open) front.leave(id);
       const live = frame || document.createElement('div'); // not made yet: the picture flies first, the website starts when it has landed
-      const ok = calm.matches ? await ready() : await flight(id, from, { live });
+      const ok = calm.matches ? await ready() : await flight(id, start, { live });
       if (ok) { mark(id, here); history.pushState({ in: 1 }, '', '#website'); return arrive(); }
-    } else if (!calm.matches && shot(id)) { if (!open) front.leave(id); await flight(id, from); }
+    } else if (!calm.matches && shot(id)) { if (!open) front.leave(id); await flight(id, start); }
     // Remembered in this page's own history entry, so the website never sees it.
     mark(id, here);
     location.href = a.href;
   }
   async function comeBack(id) {
-    mark(); leaving = false; warmed = false; setTimeout(warm, 1500); // ready for a second visit
-    if (open) { open.close(); open = null; }
+    leaving = false; warmed = false; setTimeout(warm, 1500); // ready for a second visit
+    if (open && !history.state.panel) { open.close(); open = null; }
     document.querySelectorAll('.flight').forEach(f => f.remove()); front.lift(false);
-    const a = links.find(l => l.dataset.go === id);
     front.back(id);
+    const a = reopen() || links.find(l => l.dataset.go === id);
+    mark();
     if (calm.matches || !a || !shot(id)) { document.documentElement.classList.remove('back'); return; }
-    await flight(id, front.from(), { back: true, ms: 560 });
+    await flight(id, from(a), { back: true, ms: 560 });
     a.focus({ preventScroll: true, focusVisible: false });
   }
 
@@ -170,15 +184,15 @@ window.HUB = (() => {
     if (!d.querySelector('.shut')) {
       d.insertAdjacentHTML('afterbegin', x);
       d.querySelector('.shut').onclick = () => history.back();
-      d.addEventListener('cancel', e => { e.preventDefault(); history.back(); });
+      d.addEventListener('cancel', e => { if (e.cancelable) { e.preventDefault(); history.back(); } }); // otherwise it closes anyway, and 'close' goes back
       d.addEventListener('close', () => { if (open === d && !leaving) { open = null; history.back(); } }); // the browser may insist on closing it
     }
     return d;
   }
-  function show(id) {
+  function show(id, back) {
     const d = panel(id); open = d; d.showModal(); d.scrollTop = 0;
     d.querySelector('video')?.play().catch(() => {});
-    if (calm.matches || !source) return;
+    if (calm.matches || !source || back) return;
     d.getAnimations({ subtree: true }).forEach(n => n.cancel());
     d.animate([{ clipPath: inset(front.from()) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 520, easing: MOVE });
     d.querySelectorAll('.how > header > *, .screen video').forEach((n, i) => n.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 130 + i * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
@@ -227,7 +241,8 @@ window.HUB = (() => {
       }
       if (back) comeBack(back); else front.enter();
       // A panel opened by its own address has nothing behind it to go back to, so put the page there first.
-      if (location.hash) { const h = location.hash; history.replaceState(null, '', location.pathname + location.search); history.pushState({ panel: 1 }, '', h); sync(); }
+      if (history.state?.panel) sync();
+      else if (location.hash) { const h = location.hash; history.replaceState(null, '', location.pathname + location.search); history.pushState({ panel: 1 }, '', h); sync(); }
     },
   };
 })();

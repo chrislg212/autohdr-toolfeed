@@ -38,7 +38,8 @@
   stage.addEventListener('pointerleave', () => light(REST));
 
   /* On a phone nothing can be pointed at, so the places can be swiped through, and they show themselves once after the opening. */
-  const order = places.map(a => a.dataset.go), step = by => become(order[(order.indexOf(now) + by + order.length) % order.length]);
+  const order = places.map(a => a.dataset.go), step = by => become(chosen = order[(order.indexOf(now) + by + order.length) % order.length]);
+  let chosen = 'website'; // what a tap on the picture opens: the website, unless a swipe picked another place; the tour only shows
   let grab = null, moved = false;
   const stopTour = () => { clearTimeout(tour); tour = null; };
   function showAll(i = 1) { if (i > order.length) return stopTour(); become(order[i % order.length]); tour = setTimeout(showAll, 1000, i + 1); }
@@ -47,7 +48,7 @@
   stage.addEventListener('pointermove', e => { if (grab === null) return; const d = e.clientX - grab; if (Math.abs(d) > 8) moved = true; stage.style.transform = `translateX(${d * .45}px)`; });
   const drop = e => { if (grab === null) return; const d = e.clientX - grab; grab = null; if (e.type === 'pointerup' && Math.abs(d) > 36) step(d < 0 ? 1 : -1); const from = stage.style.transform; stage.style.transform = ''; if (moved && !HUB.calm.matches) stage.animate([{ transform: from }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' }); };
   stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
-  stage.addEventListener('click', e => { if (moved || (e.target === stage && !stacked())) return; places.find(a => a.dataset.go === now)?.click(); });
+  stage.addEventListener('click', e => { if (moved || (e.target === stage && !stacked())) return; const id = stacked() ? chosen : now; become(id); places.find(a => a.dataset.go === id)?.click(); });
   addEventListener('load', () => setTimeout(() => order.forEach(face), 1500));
 
   const words = [...document.querySelectorAll('.word')], fade = (o, t) => [$('h1'), nav].forEach(n => n.animate({ opacity: o }, t));

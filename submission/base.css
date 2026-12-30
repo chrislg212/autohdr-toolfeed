@@ -128,6 +128,9 @@ html.inside { overflow: hidden; } html.inside .page { visibility: hidden; }
 /* Waiting for the website: a light breathes along the lower edge. */
 .flight::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); opacity: 0; }
 .flight.wait::after { opacity: 1; animation: wait 1.1s .15s var(--move) infinite backwards; } @keyframes wait { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+/* Coming back into a story, the page shrinks into its button and the story shows around it. */
+.flight.clear { background: none; }
+html.back dialog { visibility: hidden; }
 /* Coming back: covered with the same picture before the first paint. */
 html.back body::before { content: ""; position: fixed; inset: 0; z-index: 49; background: #000 var(--back) top left / cover no-repeat; }
 

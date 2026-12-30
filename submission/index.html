@@ -61,9 +61,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
   <section class="steps" aria-label="Step by step">
     <ol>
       <li><h3>Start from the brief</h3><p>Someone taps an ad on their phone and has to know what to upload.</p></li>
-      <li><h3>Find the main goal</h3><p>I looked at my first version and said, “I don’t get the main goal.” Home got one clear sentence.</p></li>
+      <li><h3>Find the main goal</h3><p>I looked at an early version and said, “I don’t get the main goal.” Home got one clear sentence.</p></li>
       <li><h3>Make it feel alive</h3><p>I asked for “a living website”. Now raw photos finish themselves as you arrive.</p></li>
-      <li><h3>Let a big idea go</h3><p>We tried photos as folded sheets, like the AutoHDR logo. I kept the flat photo.</p>
+      <li><h3>Let a big idea go</h3><p>We tried photos as folded sheets, like the AutoHDR logo. I kept the flat photo. Both pictures show an earlier Home.</p>
         <div class="turn">
           <figure class="cmp step"><img loading="lazy" src="story/step-flat-desktop.jpg" width="2400" height="1664" alt="Home with one flat photo, the version I kept"><div class="was"><img loading="lazy" src="story/step-folded-desktop.jpg" width="2400" height="1664" alt="Home with photos as folded sheets, the idea I let go"></div><i class="line"><b></b></i></figure>
           <div class="pick"><button data-x="0">Folded</button><button data-x="100">Flat</button></div>
@@ -113,10 +113,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
     </article>
     <article>
       <h3>New photographers get a big spot</h3>
-      <figure class="cmp wide"><picture><img loading="lazy" src="story/5-feed-after-desktop.jpg" width="2736" height="1664" alt="After: New photographers get a big spot"></picture><div class="was"><picture><img loading="lazy" src="story/5-feed-before-desktop.jpg" width="2736" height="1664" alt="Before this change"></picture></div><i class="line"><b></b></i></figure>
+      <figure class="cmp both"><picture><source media="(width < 900px)" srcset="story/5-feed-after-phone.jpg" width="1170" height="2112"><img loading="lazy" src="story/5-feed-after-desktop.jpg" width="2736" height="1664" alt="After: New photographers get a big spot"></picture><div class="was"><picture><source media="(width < 900px)" srcset="story/5-feed-before-phone.jpg" width="1170" height="2112"><img loading="lazy" src="story/5-feed-before-desktop.jpg" width="2736" height="1664" alt="Before this change"></picture></div><i class="line"><b></b></i></figure>
       <div class="says">
         <button data-x="0"><b>Before</b> Last week’s winner and the newcomer were the same size as everyone else.</button>
-        <button data-x="100"><b>After</b> They get the two largest spots. My note was “Not too big though.”</button>
+        <button data-x="100"><b>After</b> <span class="big">They get the two largest spots.</span><span class="small">A line of light goes around both. On a computer they are also the largest.</span> My note was “Not too big though”.</button>
         <p>A newcomer should get noticed on day one.</p>
       </div>
     </article>

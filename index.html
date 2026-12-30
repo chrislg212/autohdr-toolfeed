@@ -14,7 +14,7 @@
     html { background: #000; }
     body { margin: 0; }
     #first { display: none; }
-    @media (width < 768px) and (prefers-reduced-motion: no-preference) {
+    @media (width < 768px) and (height >= 500px) and (prefers-reduced-motion: no-preference) {
       [data-first] #first { display: block; }
       #first::before { content: ""; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; background: radial-gradient(75% 60% at 50% 0%, rgb(26 47 51 / .6), rgb(26 47 51 / .34) 38%, rgb(26 47 51 / .1) 70%, transparent); }
       #first div { position: absolute; inset: 0 0 auto; aspect-ratio: 1.4; -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
