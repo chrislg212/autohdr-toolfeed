@@ -16,10 +16,10 @@ body { height: 100svh; overflow: hidden; background: radial-gradient(52vw 60svh 
 .about { position: absolute; left: clamp(24px, 4.4vw, 84px); top: 50%; translate: 0 -50%; width: calc(50vw - 240px - clamp(24px, 4.4vw, 84px)); }
 .about h1 { position: static; width: auto; font-size: clamp(26px, 3.4vw, 60px); line-height: 1.05; letter-spacing: -.05em; }
 .about p { margin-top: 14px; max-width: 24ch; font-size: clamp(16px, 1.15vw, 21px); line-height: 1.4; color: var(--soft); }
-/* 393 wide is an iPhone 15 or 16. The height follows the window; below 700 the whole phone is scaled instead. */
-.phone { position: absolute; left: 50%; top: 50%; width: 413px; height: calc(var(--tall, 700px) + 56px); margin: calc((var(--tall, 700px) + 56px) / -2) 0 0 -206.5px; padding: 44px 10px 12px; border-radius: 58px; background: #000; box-shadow: 0 0 0 1.5px #ffffff45, inset 0 0 0 4px #11191b, 0 40px 90px -30px #000; scale: var(--fit, 1); animation: arrive .7s var(--out) backwards; }
-.phone::before { content: ""; position: absolute; left: 50%; top: 14px; width: 96px; height: 22px; margin-left: -48px; border-radius: 20px; background: #182124; }
-.phone iframe { display: block; width: 393px; height: 100%; border: 0; border-radius: 12px 12px 46px 46px; background: #0a1113 url(img/site-m.webp) 50% 0 / cover; color-scheme: dark; }
+/* An iPhone 15 in its own units: body 432 x 891 (71.6 x 147.6 mm), screen 393 x 852 with 59 at the top for the status bar. The shape never changes, only --fit. */
+.phone { position: absolute; left: 50%; top: 50%; width: 432px; height: 891px; margin: -445.5px 0 0 -216px; padding: 78.5px 19.5px 19.5px; border-radius: 74px; background: #000; box-shadow: 0 0 0 2px #ffffff45, inset 0 0 0 5px #11191b, 0 40px 90px -30px #000; scale: var(--fit, .8); animation: arrive .7s var(--out) backwards; }
+.phone::before { content: ""; position: absolute; left: 50%; top: 31px; width: 126px; height: 37px; margin-left: -63px; border-radius: 20px; background: #182124; }
+.phone iframe { display: block; width: 393px; height: 793px; border: 0; border-radius: 0 0 55px 55px; background: #0a1113 url(img/site-m.webp) 50% 0 / cover; color-scheme: dark; }
 .phone:has(iframe:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 5px; }
 @keyframes arrive { from { opacity: 0; transform: perspective(1500px) translateY(30px) rotateY(-13deg) scale(.94); } }
 @media (width < 900px) { .about { display: none; } }
@@ -33,10 +33,8 @@ body { height: 100svh; overflow: hidden; background: radial-gradient(52vw 60svh 
 </main>
 <script>
 const phone = document.querySelector('.phone'), frame = phone.firstElementChild, shut = document.querySelector('.shut');
-function fit() {
-  const room = innerHeight - 40, tall = Math.min(800, Math.max(700, room - 56));
-  phone.style.setProperty('--tall', tall + 'px'); phone.style.setProperty('--fit', Math.min(1, room / (tall + 56)));
-}
+// .832 is life size on a 13-inch MacBook Air (128 pixels an inch; an iPhone has 153 points an inch). Smaller only when the window is too short.
+function fit() { phone.style.setProperty('--fit', Math.min(.832, (innerHeight - 24) / 891)); }
 fit(); addEventListener('resize', fit);
 
 // Close goes back to the page it came from, past every page opened inside the phone. Without that, the link's own address.
