@@ -217,7 +217,17 @@ window.HUB = (() => {
     if (!within) sync();
   });
 
+  // Safari on the iPhone drops the click when a tap also changes what is on screen, so a tap opens its place itself.
+  let down = null, tapped = 0;
+  addEventListener('pointerdown', e => { const a = e.pointerType === 'touch' && e.isPrimary && e.target.closest?.('nav [data-go]'); down = a ? { a, x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
+  addEventListener('pointercancel', () => down = null, true);
+  addEventListener('pointerup', e => {
+    const d = down; down = null;
+    if (!d || e.timeStamp - d.t > 500 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10) return;
+    tapped = 0; d.a.click(); tapped = performance.now();
+  }, true);
   document.addEventListener('click', e => {
+    if (e.isTrusted && tapped && performance.now() - tapped < 700) { tapped = 0; e.preventDefault(); return; } // the same tap, arriving after all
     const a = e.target.closest?.('[data-go]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     const id = a.dataset.go, to = LINKS[id];
