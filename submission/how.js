@@ -3,7 +3,7 @@
   const how = document.getElementById('panel-how'), sheet = how.querySelector('.sheet'), wide = matchMedia('(width >= 900px)');
   const arts = [...how.querySelectorAll('article')], figs = [...how.querySelectorAll('.cmp')];
   const kits = new Map(figs.map(f => {
-    const home = f.closest('article, .turn'), says = [...home.querySelectorAll('button[data-x]')];
+    const home = f.closest('article'), says = [...home.querySelectorAll('button[data-x]')];
     const set = (x, held) => { f.classList.toggle('held', !!held); f.style.setProperty('--x', x); f.at = x; f.classList.toggle('rest', x <= 0 || x >= 100); says.forEach(b => b.setAttribute('aria-pressed', (b.dataset.x === '100') === x >= 50)); };
     set(0);
     says.forEach(b => b.onclick = () => { f.played = true; set(+b.dataset.x); });
@@ -33,7 +33,10 @@
   }
   const middle = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && wide.matches) { const i = arts.indexOf(e.target); turn(i); play(pictures[i]); } }), { root: how, rootMargin: '-50% 0px -50% 0px' });
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !(wide.matches && sheet.contains(e.target))) play(e.target); }), { root: how, threshold: .55 });
-  const line = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('seen')), { root: how, threshold: .2 });
+  /* The steps start dark and wake when they rise past the lower part of the window. Skipping ahead wakes the ones above too. */
+  const steps = how.querySelector('.steps'), lis = [...steps.querySelectorAll('li')];
+  const wake = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; steps.classList.remove('dark'); lis.slice(0, lis.indexOf(e.target) + 1).forEach(l => l.classList.remove('dark')); }), { root: how, rootMargin: '0px 0px -28% 0px' });
+  if (!HUB.calm.matches) [steps, ...lis].forEach(n => n.classList.add('dark'));
   wide.addEventListener('change', place); place(); turn(0);
-  arts.forEach(a => middle.observe(a)); figs.forEach(f => seen.observe(f)); line.observe(how.querySelector('.steps'));
+  arts.forEach(a => middle.observe(a)); figs.forEach(f => seen.observe(f)); lis.forEach(l => wake.observe(l));
 })();

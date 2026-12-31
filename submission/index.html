@@ -56,21 +56,20 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
 <dialog id="panel-how" aria-labelledby="how-title"><div class="how">
   <header>
     <h2 id="how-title">How I designed it</h2>
-    <p>Matt said he would open the site and use it. So I designed for someone who wants to use it, with very little to read.</p>
   </header>
   <section class="steps" aria-label="Step by step">
     <ol>
-      <li><h3>Start from the brief</h3><p>Someone taps an ad on their phone and has to know what to upload.</p></li>
-      <li><h3>Find the main goal</h3><p>I looked at an early version and said, “I don’t get the main goal.” Home got one clear sentence.</p></li>
-      <li><h3>Make it feel alive</h3><p>I asked for “a living website”. Now raw photos finish themselves as you arrive.</p></li>
-      <li><h3>Let a big idea go</h3><p>We tried photos as folded sheets, like the AutoHDR logo. I kept the flat photo. Both pictures show an earlier Home.</p>
+      <li><h3>Start from the brief</h3><p>Someone taps an ad and has to know what to upload.</p></li>
+      <li><h3>Find the main goal</h3><p>I said, “I don’t get the main goal.”<br>Home got one clear sentence.</p></li>
+      <li><h3>Make it feel alive</h3><p>Raw photos finish themselves as you arrive.</p></li>
+      <li><h3>Let a big idea go</h3><p>On an earlier Home, photos folded like the AutoHDR logo.<br>I kept them flat.</p>
         <div class="turn">
-          <figure class="cmp step"><img loading="lazy" src="story/step-flat-desktop.jpg" width="2400" height="1664" alt="Home with one flat photo, the version I kept"><div class="was"><img loading="lazy" src="story/step-folded-desktop.jpg" width="2400" height="1664" alt="Home with photos as folded sheets, the idea I let go"></div><i class="line"><b></b></i></figure>
-          <div class="pick"><button data-x="0">Folded</button><button data-x="100">Flat</button></div>
+          <figure class="gone"><figcaption>Dropped: folded</figcaption><img loading="lazy" src="story/step-folded-desktop.jpg" width="2400" height="1664" alt="An earlier Home with its photo folded into sheets"></figure>
+          <figure class="kept"><figcaption>Kept: flat</figcaption><img loading="lazy" src="story/step-flat-desktop.jpg" width="2400" height="1664" alt="The same Home with one flat photo"></figure>
         </div>
       </li>
-      <li><h3>Use it, then tweak it</h3><p>Once live, I went through it again, starting with the “awkward empty spaces”.</p></li>
-      <li><h3>Test it, then fix it</h3><p>17 AI test users tried it on desktop and phone. Their notes shaped the next fixes.</p></li>
+      <li><h3>Use it, then tweak it</h3><p>I started with the “awkward empty spaces”.</p></li>
+      <li><h3>Test it, then fix it</h3><p>On desktop and phone.</p></li>
     </ol>
   </section>
   <section class="decide" aria-label="Decisions">
@@ -81,7 +80,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
       <div class="says">
         <button data-x="0"><b>Before</b> The starter opened on a list of video presets.</button>
         <button data-x="100"><b>After</b> Home opens on one photo, raw and finished.</button>
-        <p>You should get the product before you choose a tool.</p>
+        <p><b>Show before you ask</b> People want to see what they get before they act.</p>
       </div>
     </article>
     <article>
@@ -90,7 +89,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
       <div class="says">
         <button data-x="0"><b>Before</b> Each model showed a different house, so styles were hard to compare.</button>
         <button data-x="100"><b>After</b> The same raw photo in three looks.</button>
-        <p>You judge only the style.</p>
+        <p><b>Alignable differences</b> Differences count more when everything else matches.</p>
       </div>
     </article>
     <article>
@@ -99,7 +98,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
       <div class="says">
         <button data-x="0"><b>Before</b> Small text described which photo to upload.</button>
         <button data-x="100"><b>After</b> One photo that works and one that doesn’t.</button>
-        <p>Matt called an example like this “a big old blob of text”.</p>
+        <p><b>Picture superiority effect</b> Pictures are remembered better than words.</p>
       </div>
     </article>
     <article>
@@ -108,7 +107,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
       <div class="says">
         <button data-x="0"><b>Before</b> “First window view” and “Second window view” were two empty boxes.</button>
         <button data-x="100"><b>After</b> Each has an example photo that lights up during its shot.</button>
-        <p>You learn the order by watching.</p>
+        <p><b>Temporal contiguity</b> People learn better when picture and cue appear together.</p>
       </div>
     </article>
     <article>
@@ -117,7 +116,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
       <div class="says">
         <button data-x="0"><b>Before</b> Last week’s winner and the newcomer were the same size as everyone else.</button>
         <button data-x="100"><b>After</b> <span class="big">They get the two largest spots.</span><span class="small">A line of light goes around both. On a computer they are also the largest.</span> My note was “Not too big though”.</button>
-        <p>A newcomer should get noticed on day one.</p>
+        <p><b>Von Restorff effect</b> The one that looks different gets remembered.</p>
       </div>
     </article>
     <article>
@@ -126,13 +125,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
       <div class="says">
         <button data-x="0"><b>Before</b> I said the “leaderboard looks weird”. Fourth place had a longer bar than second.</button>
         <button data-x="100"><b>After</b> One large photo for the leader, then identical rows.</button>
-        <p>You see who is winning in one look.</p>
+        <p><b>Law of similarity</b> Things that look alike read as one group.</p>
       </div>
     </article>
   </section>
   <footer>
     <h3>I set the direction, reacted to every round and chose what stayed.</h3>
-    <p>AI tools proposed ideas, and helped build and test. People and numbers in the feed are samples. Next, I would test it with real photographers.</p>
+    <p>People and numbers in the feed are samples. Next, I would test it with real photographers.</p>
     <a class="go-main" data-go="website" href="../">Open the website <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></a>
     <p class="me"><a data-if="contact">Contact</a></p>
   </footer>
