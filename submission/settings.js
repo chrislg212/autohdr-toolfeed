@@ -4,8 +4,8 @@ window.LINKS = {
   desktop: '', // the website walkthrough, for example 'walkthrough.mp4'
   phone: '', // the phone walkthrough, for example 'phone.mp4'
   how: '#how', // the panel on this page
-  resume: '', // for example 'resume.pdf'
-  portfolio: '', // 'https://christophergamboa.com' when the new one is ready
+  resume: '../portfolio/Christopher-Gamboa-UIUX-Resume.pdf',
+  portfolio: '../portfolio/',
 };
 // Off until Christopher has approved the words. Empty or false leaves no gap on the page.
 window.MORE = {
@@ -17,7 +17,7 @@ if (/[?&]all\b/.test(location.search) && /^(localhost|127\.0\.0\.1|)$/.test(loca
   LINKS.desktop ||= 'img/stand-in.mp4';
   LINKS.phone ||= 'img/stand-in.mp4';
   LINKS.resume ||= '#resume';
-  LINKS.portfolio ||= 'https://christophergamboa.com';
+  LINKS.portfolio ||= '../portfolio/';
   MORE.contact ||= '#contact';
   MORE.about ||= 'One short line about Christopher goes here.';
 }

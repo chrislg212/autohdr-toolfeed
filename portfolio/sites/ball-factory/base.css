@@ -1,0 +1,93 @@
+/* Shared by every page: colours, type, the stick (header), beads (buttons), footer. */
+@font-face{font-family:Stencil;src:url(fonts/stencil.woff2) format("woff2");font-weight:300 700;font-display:swap}
+/* the same width as the stencil letters, so lines do not jump while the font loads */
+@font-face{font-family:StencilWait;src:local("Arial"),local("Roboto"),local("Helvetica");size-adjust:69%}
+@font-face{font-family:"Zen Maru";src:url(fonts/zenmaru-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Zen Maru";src:url(fonts/zenmaru-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --burnt:#2b1a10;      /* the burnt mark: all text and lines */
+  --burnt-soft:#5e4a3c; /* quiet text on white, 7:1 */
+  --wall:#f4f2ed;       /* white painted brick */
+  --rice:#fcfbf8;       /* beads and light surfaces */
+  --matcha:#98b94b;     /* the bowl; burnt text on it is 8:1 */
+  --matcha-shade:#7d9e35; /* a deeper green to stand a matcha drink on, burnt text 5.5:1 */
+  --matcha-deep:#4c6614;/* green text on white, 6:1 */
+  --foam:#e3ebbd;       /* pale matcha */
+  --hot:#e2661c;        /* only the iron while it is hot */
+  --stencil:Stencil,StencilWait,sans-serif;
+  --plain:"Zen Maru","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  --side:clamp(14px,3.4vw,64px);
+  --head:96px;          /* space the header needs at the top of a page */
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--head);background:var(--wall)}
+body{margin:0;background:var(--wall);color:var(--burnt);font:500 17px/1.6 var(--plain);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+[hidden]{display:none!important}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+button{font:inherit;color:inherit}
+::selection{background:var(--matcha);color:var(--burnt)}
+:focus-visible{outline:3px solid var(--burnt);outline-offset:3px;box-shadow:0 0 0 3px var(--rice);border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;z-index:60;background:var(--rice);padding:10px 18px;border-radius:99px}
+.skip:focus{left:14px}
+
+/* Letters cut like the ones on their wall */
+.wall{font-family:var(--stencil);font-weight:400;text-transform:uppercase;letter-spacing:.045em;line-height:.98;text-wrap:balance}
+.wall.xl{font-size:clamp(58px,11.2vw,196px)}
+.wall.l{font-size:clamp(46px,6.6vw,112px)}
+.wall.m{font-size:clamp(30px,3.2vw,50px)}
+/* prices are in the round plain letters: the narrow stencil dollar sign was hard to read */
+@font-face{font-family:Price;src:url(fonts/zenmaru-700.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:92%}
+.price{font-family:Price,"Zen Maru",sans-serif;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.quiet{color:var(--burnt-soft)}
+
+/* Beads: every button is a round bead with the ring's line */
+.bead{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:2px 28px 0;border:2px solid var(--burnt);border-radius:99px;background:var(--rice);color:var(--burnt);font:600 22px/1 var(--stencil);letter-spacing:.055em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .15s var(--ease),background-color .15s,color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bead.full{background:var(--burnt);color:var(--rice)}
+.bead:focus-visible{border-radius:99px}
+.bead:active{transform:scale(.97)}
+@media(hover:hover){.bead:hover{background:var(--matcha);color:var(--burnt)}}
+
+/* The stick: a dango skewer across the top, with the iron at its end */
+.stick{position:fixed;z-index:50;inset:0 0 auto 0;height:0;pointer-events:none}
+/* What scrolls up melts away before it reaches the beads: no bar, any colour underneath */
+.stick::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:112px;opacity:0;background:linear-gradient(var(--under,var(--wall)) 72%,transparent);transition:opacity .2s}
+.stick.down::after{opacity:1}
+.stick::before{content:"";position:absolute;left:0;right:calc(var(--side) + 24px);top:47px;height:3px;border-radius:3px;background:var(--burnt)}
+.stick nav{position:absolute;left:var(--side);top:24px;display:flex;gap:14px}
+.stick .bead{min-height:48px;padding:2px 21px 0;font-size:20px;pointer-events:auto}
+.bead span{white-space:pre}
+.stick .bead[aria-current]{background:var(--matcha)}
+.iron{position:absolute;right:var(--side);top:14px;width:112px;height:112px;border-radius:50%;background:var(--rice);pointer-events:auto;transform-origin:100% 0;transition:transform .25s var(--ease)}
+.iron img{width:100%;height:100%}
+.iron:focus-visible{border-radius:50%}
+.stick.down .iron{transform:scale(.62)}
+@media(hover:hover){.iron:hover{background:var(--matcha)}}
+
+/* Footer */
+.foot{background:var(--burnt);color:var(--rice);padding:56px var(--side) 48px;display:grid;grid-template-columns:auto 1fr auto;gap:28px 56px;align-items:center}
+.foot img{width:132px}
+.foot p+p{margin-top:4px}
+.foot a{display:inline-block;padding:9px 0}
+.foot ul{display:flex;flex-wrap:wrap;gap:0 28px}
+.foot :focus-visible{outline-color:var(--rice);box-shadow:0 0 0 3px var(--burnt)}
+
+@media(max-width:899px){
+  :root{--head:76px}
+  body{font-size:16px}
+  .stick::after{height:80px}
+  .stick::before{top:33px;height:2px;right:40px}
+  .stick nav{left:8px;top:12px;gap:4px}
+  .stick .bead{min-height:44px;padding:1px 10px 0;font-size:17px;letter-spacing:.03em;border-width:1.5px}
+  .stick .order span,.stick .bead.gone{display:none}
+  .iron,.stick.down .iron{right:8px;top:8px;width:52px;height:52px;transform:none}
+  .foot{grid-template-columns:1fr;padding:44px 20px 40px;gap:20px}
+  .foot img{width:104px}
+}
+@media(min-width:360px) and (max-width:389px){.stick nav{left:6px;gap:3px}.stick .bead{padding:1px 8px 0;font-size:16.5px;letter-spacing:.02em}}
+@media(max-width:359px){.stick nav{left:4px;gap:2px}.stick .bead{padding:1px 6px 0;font-size:16px;letter-spacing:.01em}.iron,.stick.down .iron{right:4px;top:11px;width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{.stick{display:none}}

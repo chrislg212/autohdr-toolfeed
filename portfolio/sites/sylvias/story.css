@@ -1,0 +1,102 @@
+/* Our story. Yellow and blue are the story's voice; the type and the empty space carry what no photo shows. */
+.st-open,.st-met,.st-farm{background:var(--yellow);color:var(--blue)}
+.st-open h1,.st-met h2,.st-farm h2,.st-day h2,.st-queen h2{font-stretch:112%;font-weight:880;letter-spacing:-.03em;line-height:.92}
+main figcaption{font-size:16px;line-height:1.35;margin-top:12px;color:var(--soft)}
+main figure img{height:auto}
+.st-open figcaption{color:var(--blue)}
+.st-now figcaption{color:var(--white)}
+.st-wait p:not(.line),.st-queen p:not(.line),.st-kin p,.st-rest p:not(.line){font-size:20px;line-height:1.45}
+
+/* 1. raised in Hemingway */
+.st-open .wrap{min-height:min(calc(100svh - var(--bar)),820px);padding-block:44px;display:grid;grid-template-columns:minmax(0,1fr) min(48%,680px,calc((100svh - 190px)*1.2));gap:48px;align-items:end}
+.st-first{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.st-open h1{font-size:min(7.1vw,14svh,118px)}
+.st-open .line{max-width:20em;padding-bottom:34px}
+
+/* the bean field: he comes over to her as you scroll */
+.st-met .wrap{padding-block:clamp(90px,15vh,180px) clamp(80px,13vh,150px)}
+.st-met h2{font-size:min(12.4vw,205px)}
+.st-met h2 span{display:block;width:max-content}
+.st-met h2 span+span{translate:calc(var(--w) - 100%)}
+.st-met .line{margin-top:44px}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .st-met h2{view-timeline:--met}
+  .st-met h2 span+span{animation:st-near linear both;animation-timeline:--met;animation-range:contain 0% contain 65%}
+  @keyframes st-near{to{translate:0}}
+}}
+
+/* 2. Harlem */
+.st-wait .wrap{padding-block:clamp(56px,5.6vw,88px);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap)}
+.st-wait h2{grid-column:1/8;grid-row:1/3;font-size:clamp(44px,5.6vw,88px)}
+.st-wait p{grid-column:8/13;margin-top:8px}
+.st-wait .line{color:var(--blue);margin-top:28px}
+
+/* 3. the farm, the largest words on the page */
+.st-farm .wrap{min-height:calc(100svh - var(--bar));padding-block:clamp(36px,6vh,80px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.st-farm h2{font-size:min(14.2vw,26svh,212px);line-height:.88}
+.st-farm h2 span{display:block;width:max-content}
+.st-farm .line{max-width:24em;margin-left:auto}
+
+/* 4. opening day */
+.st-day{background:linear-gradient(var(--blue),var(--blue)) top/100% calc(100% - 300px) no-repeat}
+.st-day .wrap{padding-top:clamp(90px,14vh,170px)}
+.st-day h2{color:var(--yellow);font-size:min(10.6vw,168px)}
+.st-day h2 span{display:block}
+.st-day .line{color:var(--white);margin:36px 0 clamp(64px,8vw,110px)}
+
+/* 5. the review, the name */
+.st-queen .wrap{padding-top:clamp(80px,7.5vw,120px);display:grid;grid-template-columns:minmax(0,850px) minmax(260px,1fr);gap:48px}
+.st-queen h2{grid-column:1/-1;font-size:min(7.6vw,126px)}
+.st-side .line{color:var(--blue)}
+.st-side{align-self:end;padding-bottom:34px;display:grid;gap:18px}
+
+/* 6. the family */
+.st-kin .wrap{padding-top:clamp(80px,7.5vw,120px);display:grid;grid-template-columns:minmax(0,1fr) min(66%,900px);gap:0 48px;align-content:start}
+.st-kin h2{font-size:clamp(38px,3.9vw,60px)}
+.st-kin h2 span{white-space:nowrap}
+.st-kin p{margin-top:24px}
+.st-kin figure{grid-column:2;grid-row:1/4}
+
+/* 7. her years: her face beside them, then the street */
+.st-rest .wrap{padding-block:clamp(80px,8vw,128px);display:grid;grid-template-columns:min(35%,460px) minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:center}
+.st-face{aspect-ratio:4/5;overflow:hidden}
+.st-face img{object-position:50% 40%}
+.st-rest h2{font-size:clamp(44px,6.2vw,96px);line-height:1}
+.st-rest h2 span{display:block}
+.st-rest p:not(.line){max-width:30em;margin-top:28px;font-size:22px}
+.st-rest .line{color:var(--blue);max-width:25em;margin-top:36px}
+
+/* 8. now: blue again, because August 1 comes round again */
+.st-now{background:var(--blue);color:var(--white)}
+.st-now .wrap{padding-block:clamp(56px,6vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.st-now h2{color:var(--yellow);font-size:clamp(32px,3.3vw,52px);line-height:1.06;margin:20px 0 34px}
+.st-end p:first-child{font-size:20px}
+.st-go{display:flex;flex-wrap:wrap;gap:12px}
+.st-now .b:not(.go){color:var(--white)}
+.st-now :focus-visible{outline-color:var(--yellow);box-shadow:none}
+
+@media(max-width:760px){
+  .st-open .wrap,.st-queen .wrap,.st-kin .wrap,.st-rest .wrap,.st-now .wrap{display:block;min-height:0}
+  .st-open .wrap{padding-block:30px 24px}
+  .st-open h1{font-size:14.4vw}
+  .st-open .line{padding-block:0 26px;font-size:22px}
+  .st-met .wrap{padding-block:110px 90px}
+  .st-met h2{font-size:13.6vw}
+  .st-wait .wrap{display:block}
+  .st-wait p{margin-top:26px}
+  .st-farm .wrap{min-height:0;padding-block:72px}
+  .st-farm h2{font-size:14.2vw;line-height:.92}
+  .st-farm .line{margin-left:0}
+  .st-day{background-size:100% calc(100% - 150px)}
+  .st-day h2{font-size:11vw}
+  .st-day figure{margin-inline:-18px}
+  .st-day figcaption{padding-inline:18px}
+  .st-queen h2{font-size:13vw;margin-bottom:34px}
+  .st-side{padding:28px 0 0}
+  .st-kin figure{margin-top:34px}
+  .st-face{max-width:300px;margin-bottom:28px}
+  .st-rest h2{font-size:12vw}
+  .st-now h2{font-size:32px}
+  .st-now figure{margin-bottom:34px}
+  .st-go .b{flex:1}
+}

@@ -1,0 +1,43 @@
+@font-face{font-family:Knewave;src:url(fonts/knewave-400.woff2) format("woff2");font-display:block}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-700.woff2) format("woff2");font-display:swap}
+/* Red wall, yellow brush, white counter: all three come from the shop. Small text on red is white, never yellow. */
+:root{--red:#b3151c;--deep:#8f0f15;--yellow:#fbb93a;--ink:#1c1413;--white:#fffaf7;--tile:#f3efec;--rail:212px;--pad:clamp(28px,4vw,64px);--stitch:repeating-linear-gradient(var(--dir,90deg),var(--yellow) 0 16px,transparent 16px 27px)}
+*{box-sizing:border-box}
+html{background:var(--red);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--white);font:500 19px/1.45 Barlow,system-ui,sans-serif;padding-left:var(--rail)}
+img{display:block;max-width:100%;height:auto}
+main>section{overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+b,strong{font-weight:700}
+:focus-visible{outline:3px solid var(--white);outline-offset:4px;border-radius:2px}
+.skip{position:absolute;left:-999px;z-index:99;background:var(--white);color:var(--ink);padding:12px 18px}.skip:focus{left:12px;top:12px}
+/* the lettering on their menu boards */
+.brush{font-family:Knewave,Barlow,sans-serif;font-weight:400;color:var(--yellow);line-height:.95;text-transform:uppercase;letter-spacing:.005em;text-shadow:0.0082em 0.0082em 0 var(--ink),0.0164em 0.0164em 0 var(--ink),0.0246em 0.0246em 0 var(--ink),0.0328em 0.0328em 0 var(--ink),0.041em 0.041em 0 var(--ink),0.0492em 0.0492em 0 var(--ink),0.0574em 0.0574em 0 var(--ink),0.0656em 0.0656em 0 var(--ink),0.0738em 0.0738em 0 var(--ink),0.082em 0.082em 0 var(--ink),0.0902em 0.0902em 0 var(--ink)}
+.go{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;text-decoration:none;padding:13px 22px 14px;border-radius:4px;transition:transform .15s;white-space:nowrap}
+.go:active{transform:scale(.97)}
+/* header: hangs on the wall down the left, as in the shop */
+.rail{position:fixed;z-index:30;inset:0 auto 0 0;width:var(--rail);background:var(--red);padding:26px 0 26px 30px;display:flex;flex-direction:column;align-items:flex-start}
+.rail::after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;--dir:180deg;background:var(--stitch)}
+.rail .logo img{width:132px;height:132px}
+.rail nav{margin-top:26px;display:grid;gap:4px;justify-items:start}
+.rail nav a{font-size:21px;font-weight:700;text-decoration:none;padding:5px 0}
+.rail nav a[aria-current]{text-decoration:underline}
+.rail .go{margin-top:22px}
+.rail .now{margin-top:auto;font-size:16px;line-height:1.4}
+@media(hover:hover){.rail nav a:hover,.foot a:hover{text-decoration:underline}.go:hover{background:#ffcc66}}
+.foot{padding:40px var(--pad) 44px;font-size:16px;line-height:1.6;display:flex;flex-wrap:wrap;gap:6px 30px;align-items:baseline;position:relative}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--stitch)}
+.foot a{text-decoration:none;font-weight:700;padding:4px 0}
+@media(max-height:620px) and (min-width:900px){.rail{padding-top:16px;padding-bottom:16px}.rail .logo img{width:88px;height:88px}.rail nav{margin-top:12px;gap:0}.rail nav a{font-size:18px}.rail .go{margin-top:12px;padding:9px 16px}}
+@media(max-width:899px){
+ body{padding-left:0;font-size:18px}
+ .rail{position:sticky;inset:0 0 auto;width:auto;height:60px;flex-direction:row;align-items:center;padding:0 16px 0 12px;gap:2px}
+ .rail::after{left:0;right:0;top:auto;bottom:0;width:auto;height:3px;--dir:90deg}
+ .rail .logo img{width:46px;height:46px}.rail nav{margin:0 auto 0 8px;display:flex;gap:0}
+ .rail nav a{font-size:17px;padding:14px 8px}.rail nav .wide,.rail .now{display:none}
+ .rail .go{margin:0;padding:10px 15px 11px;font-size:17px}
+ .foot{padding:30px 20px 40px;display:grid;gap:2px}.foot a{padding:9px 0;display:inline-block}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

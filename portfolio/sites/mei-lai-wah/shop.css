@@ -1,0 +1,22 @@
+/* The shop page. .send-go, the Goldbelly button, is also used on the home page. */
+.b.send-go{background:var(--uniform);border-color:var(--uniform);color:var(--dark);min-height:56px;padding-inline:30px;font-size:20px}
+@media(hover:hover){.b.send-go:hover{background:#ffa22a;border-color:#ffa22a;color:var(--dark)}}
+.shop{background:var(--white);padding-block:clamp(36px,4.4vw,64px) clamp(44px,5vw,76px)}
+.shop h1{font-size:clamp(52px,8.4vw,128px);line-height:.92;letter-spacing:-.04em;color:var(--red);white-space:nowrap}
+.shop-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,72px);margin-top:36px;--h:clamp(290px,min(100svh - var(--bar) - 300px,(92.6vw - 242px)/1.806),540px)}
+.shop-lead{order:2;font-size:22px;line-height:1.35;height:var(--h);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-wrap:balance}.shop-lead .b{margin-top:20px}
+.shop-two{display:flex;gap:clamp(20px,3.4vw,56px)}
+.shop-two li{width:min-content}.shop-two img{height:var(--h);width:auto;max-width:none}.shop-tote img{border-radius:24px}
+.shop-two h2{color:var(--dark);font-size:26px;margin-top:20px}.shop-two p{margin-top:6px;font-size:20px}.shop-two .price{font-size:24px}
+.shop-gift{font-weight:700;color:var(--box);max-width:26em;text-wrap:pretty}
+.shop-pair{display:grid;grid-template-columns:1fr 1fr}.shop-pair img{width:100%;height:clamp(280px,36vw,560px);object-fit:cover}
+.shop-ship{background:#0b0503;color:var(--white)}
+.shop-ship-words{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px var(--pad);align-items:center;padding-block:40px 48px}
+.shop-ship h2{color:var(--white);max-width:8em}.shop-ship p{font-size:20px;max-width:24em}
+@media(min-width:861px) and (max-width:1180px){.shop-ship-words{grid-template-columns:minmax(0,1fr) auto}.shop-ship h2{max-width:none}.shop-ship p{grid-row:2}.shop-ship .b{grid-row:1/span 2;grid-column:2}}
+@media(max-width:860px){
+.shop h1{font-size:clamp(44px,13.6vw,92px)}.shop-row{display:block;margin-top:14px}.shop-lead{height:auto;font-size:19px}.shop-lead .b{width:100%;margin-top:16px}
+.shop-two{display:grid;gap:36px;margin-top:28px}.shop-two li{width:auto}.shop-two img{height:auto;width:100%}.shop-hoodie img{max-height:380px;object-fit:contain}
+.shop-pair img{height:46vw}.shop-ship-words{display:block;padding-block:28px 36px}.shop-ship p{margin:12px 0 20px;font-size:18px}.shop-ship .b{width:100%}
+}
+@media(max-width:760px){.shop-pair img{height:42vw}.shop-pair img:last-child{object-position:60% 50%;transform:scale(.999)}.shop-pair img:last-child{object-fit:cover}.shop-pair{grid-template-columns:.92fr 1.08fr}}

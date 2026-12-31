@@ -1,0 +1,75 @@
+/* 4 More, broken open */
+.more{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);column-gap:var(--pad);padding-right:max(var(--pad),calc((100vw - 1440px)/2));padding-block:clamp(48px,6vw,88px);align-items:start}
+.more-h{grid-column:2;max-width:11em}
+.more-shot{overflow:hidden;position:relative;background:#d9d9d8}
+.more-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) var(--y,50%);transform:scale(var(--z,1));transform-origin:var(--x,50%) var(--y,50%)}
+.more-lead{grid-column:1;grid-row:1/span 4;height:clamp(400px,calc(100svh - var(--bar) - 130px),760px)}
+.more-words h3{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:0}
+.more-words h3 [lang]{display:block;font-size:40px;line-height:1.15;margin-bottom:4px}
+.more-say{margin-top:6px;max-width:26em;color:var(--soft)}
+.more-cost{margin-top:12px}.more-cost .price{font-size:22px}
+.more-all{grid-column:2;margin-top:32px}
+[data-crop=egg-yolk-custard-bun-open]{--x:62%;--y:64%}[data-crop=red-bean-bun-open]{--x:64%;--y:60%;--z:1.25}[data-crop=big-bun-cut]{--z:1.12}[data-crop=cocktail-bun-top]{--x:51%;--y:48%;--z:1.3}
+/* one */
+.more[data-n="1"]{grid-template-rows:1fr auto auto 1fr}
+.more[data-n="1"] .more-h{align-self:end;margin-bottom:32px}
+.more[data-n="1"] .more-first{grid-column:2}.more[data-n="1"] .more-first h3{font-size:24px}.more[data-n="1"] .more-first h3 [lang]{font-size:72px}
+/* two or three: the lead's words sit under its photo */
+.more[data-n="2"],.more[data-n="3"]{grid-template-rows:auto auto 1fr auto}
+.more[data-n="2"] .more-lead,.more[data-n="3"] .more-lead{grid-row:1/span 3;height:auto;min-height:clamp(400px,calc(100svh - var(--bar) - 260px),700px);align-self:stretch}
+.more[data-n="2"] .more-first,.more[data-n="3"] .more-first{grid-column:1;grid-row:4;padding-left:max(var(--pad),calc((100vw - 1440px)/2));margin-top:20px}
+.more-side{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:24px}
+.more-side .more-shot{aspect-ratio:1/.92}.more-side h3 [lang]{font-size:32px}.more-say{text-wrap:pretty}
+.more[data-n="2"] .more-all,.more[data-n="3"] .more-all{grid-row:4}
+.more[data-n="2"] .more-side{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.more[data-n="2"] .more-all{grid-row:3}
+/* the shop, on the home page */
+.more-shop{background:var(--white)}
+.more-shop-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.62fr);gap:var(--pad);align-items:center;padding-block:48px}
+.more-shop-words p{margin-top:16px;max-width:27em;text-wrap:pretty}.more-shop-words .b{margin-top:24px}
+.more-gift{font-weight:700;color:var(--box)}
+.more-tote{width:100%;height:auto;border-radius:24px}.more-hoodie{width:100%;height:auto}
+/* shipping: the headline stands in the dark of the oven, the buns come out underneath */
+.send{--oven:#0b0503;background:var(--oven);color:var(--white);position:relative;overflow:hidden}
+.send-words{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px clamp(32px,5vw,88px);align-items:start;padding-top:clamp(36px,4vw,64px);height:calc(56.2vw + 84px)}
+.send h2{color:var(--white);font-size:clamp(46px,5.6vw,96px);line-height:.96;letter-spacing:-.03em}
+.send-side{font-size:20px}.send-side ul{display:grid;gap:6px;margin:14px 0 22px}.send-side li{font-weight:700;font-size:22px;display:flex;align-items:baseline;gap:12px}.send-side li [lang]{font-size:30px;line-height:1.2}
+.send-oven{position:absolute;left:0;bottom:0;width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+/* the bakery's own pictures; on laptops the row slides a little as the page scrolls, on phones a finger moves it */
+.social{padding-block:clamp(40px,4.6vw,72px);overflow:hidden}
+.social-top{display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap}.social-face{width:76px;height:76px;border-radius:50%}
+.social h2{font-size:40px;margin-right:auto}.social-links{display:flex;flex-wrap:wrap;gap:12px}
+.social-strip{margin-top:28px;overflow-x:auto;scrollbar-width:none}.social-strip::-webkit-scrollbar{display:none}
+.social-strip ul{display:flex;gap:12px;width:max-content;padding-inline:var(--pad)}
+.social-strip img{height:clamp(230px,24vw,340px);width:auto;max-width:none;border-radius:20px}
+.social-strip .social-tall img{aspect-ratio:3/4;object-fit:cover}
+@media(min-width:861px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.social-strip ul{animation:social-slide linear both;animation-timeline:view()}@keyframes social-slide{from{transform:translateX(6vw)}to{transform:translateX(-26vw)}}}}
+/* 7 history: the frame has the shape of the two people, so both faces stay whole and centered at every size */
+.more-past{background:var(--box);color:var(--white)}
+.more-past-in{display:flex;align-items:stretch;justify-content:space-between;gap:var(--pad);padding-left:max(var(--pad),calc((100vw - 1440px)/2));padding-right:max(0px,calc((100vw - 1440px)/2))}
+.more-past-words{align-self:center;max-width:620px;padding-block:56px}
+.more-past h2{color:var(--white);font-size:clamp(40px,4.6vw,66px)}
+.more-past-words p{margin-top:24px;font-size:20px;max-width:30em;text-wrap:pretty}
+.more-past-photo{flex:none;align-self:center;width:clamp(360px,min(46vw,(100svh - var(--bar))*.82),640px);height:auto;aspect-ratio:820/1000;object-fit:cover;object-position:24% 50%}
+@media(max-width:860px){
+.more{display:block;padding-inline:0;padding-block:48px}
+.more-h{margin:0 var(--pad) 20px!important}
+.more[data-n] .more-lead{height:auto;min-height:0;aspect-ratio:1/.9}
+.more-words{padding-inline:var(--pad)}.more[data-n] .more-first{margin-top:18px;padding-left:var(--pad)}
+.more[data-n="1"] .more-first h3 [lang]{font-size:48px}.more[data-n="1"] .more-first h3{font-size:20px}
+.more[data-n] .more-side{grid-template-columns:1fr 1fr}.more-side{gap:16px;margin-top:28px;padding-right:var(--pad)}.more-side .more-words{padding:0}
+.more-all{margin:28px var(--pad) 0}.more-all .b{width:100%}
+}
+@media(max-width:760px){
+.more-past-in{display:block;padding:0}
+.more-past-photo{width:100%}.more-past-words{padding:36px var(--pad) 40px}.more-past h2{font-size:34px}.more-past-words p{font-size:18px;margin-top:18px}
+}
+@media(min-width:761px) and (max-width:1020px){[data-crop=egg-yolk-custard-bun-open]{--x:56%}}
+@media(max-width:860px){
+.more-shop-in{grid-template-columns:1fr 1fr;gap:20px;padding-block:44px}.more-shop-words{grid-column:1/-1}.more-hoodie{max-height:260px;object-fit:contain}
+.send-words{display:block;height:auto;min-height:0;padding-top:44px;padding-bottom:58vw}.send h2{font-size:clamp(42px,12vw,72px)}.send-side{margin-top:18px;font-size:18px}.send-go{width:100%}
+.send-oven{width:150%;max-width:none;left:-50%}
+.social h2{font-size:30px;flex:1;margin:0}.social-face{width:60px;height:60px}.social-links{width:100%}.social-links .b{flex:1 1 auto}
+.social-strip ul{gap:10px}
+}
+@media(max-width:350px){.social-links .b{padding-inline:12px;font-size:16px}}

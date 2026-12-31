@@ -1,0 +1,78 @@
+/* Home page: first screen, her story, visit */
+.hm-fit>span{display:block;width:max-content;white-space:nowrap}
+.hm-fit i{font-style:normal}
+
+/* two pictures the same height, touching: a person and her dish */
+.hm-pair{display:grid;grid-template-columns:45fr 55fr}
+.hm-pair figure{min-width:0;min-height:0;display:flex;flex-direction:column}
+.hm-pair figure>div{flex:1;min-height:0;position:relative;overflow:hidden}
+.hm-pair img{position:absolute;inset:0}
+.hm-pair figcaption{padding:10px 20px 0 0;font-size:19px;line-height:1.35}
+.hm-pair b{font-weight:800}
+
+.hm-first{--hm-peek:0px;width:var(--w);margin-inline:auto;min-height:min(max(570px,calc(100svh - var(--bar) - var(--hm-peek))),calc(var(--w)*.4 + 280px));display:flex;flex-direction:column;padding-block:22px 18px}
+@media(min-height:760px){.hm-first{--hm-peek:84px}}
+.hm-first h1{font-size:5.6vw;line-height:.98;letter-spacing:-.02em}
+.hm-first .hm-pair{flex:1;min-height:calc(var(--w)*.335 + 36px);margin-top:16px;grid-template-rows:minmax(0,1fr);grid-template-columns:28fr 46fr 26fr}
+.hm-face{object-position:50% 35%}.hm-bird{object-position:50% 66%}
+/* beside the photos, on sign yellow: open or closed, today's dish, the menu */
+.hm-under{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:36px;padding:clamp(16px,1.9vw,28px);background:var(--yellow);color:var(--blue);font-size:clamp(17px,1.45vw,21px);font-weight:700;line-height:1.25}
+.hm-since{font-size:clamp(24px,2.5vw,36px);font-weight:850;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;margin-bottom:auto}
+.hm-today{padding-block:6px;margin-bottom:8px}
+.hm-under .b{font-size:18px;width:100%;min-height:52px}
+
+.hm-story{background:var(--yellow);padding-bottom:clamp(48px,5vw,80px)}
+.hm-night{height:clamp(460px,78vh,800px);object-position:50% 62%;margin-inline:auto}
+@media(max-height:800px) and (min-width:761px){.hm-night{height:68vh}.hm-before{margin-top:24px}}
+@media(min-width:1501px){.hm-night{width:var(--w)}}
+.hm-before{display:grid;grid-template-columns:45fr 55fr;margin-top:30px}
+.hm-before p{padding-right:48px}
+.hm-julia{margin-top:clamp(44px,7vh,84px);font-size:5.8vw;line-height:.96;letter-spacing:-.022em}
+.hm-julia>span+span{margin-top:.03em}
+.hm-after{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:clamp(36px,5.5vh,60px)}
+.hm-after .b{font-size:19px;min-height:54px;padding-inline:26px}
+.hm-then{grid-template-columns:58fr 42fr;height:clamp(440px,42vw,620px);margin-top:28px}
+.hm-then figcaption{min-height:3.3em}
+.hm-fish{object-position:48% 50%}
+
+.hm-visit .wrap{display:grid;grid-template-columns:minmax(330px,.5fr) 1fr;gap:clamp(36px,4vw,64px)}
+.hm-info h2{margin-bottom:18px}
+.hm-info .line{margin-bottom:12px;max-width:15em}
+.hm-go{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
+.hm-hours{border-top:2px solid var(--blue)}
+.hm-hours li{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.hm-hours .on{background:var(--yellow);font-weight:700}
+.hm-place{grid-template-columns:1.62fr 1fr;min-height:560px}
+.hm-place figcaption{min-height:4.1em}
+.hm-place figure:first-child img{object-position:90% 50%}
+.hm-sing{object-position:60% 25%}
+@media(hover:hover){.hm-under .b:hover,.hm-after .b:hover,.hm-go .b:hover{background:var(--blue);color:var(--white)}}
+
+@media(max-width:760px){
+  .hm-fit i{display:block;width:max-content}
+  .hm-first{height:auto;min-height:0;max-height:none;padding-block:18px 24px}
+  .hm-first h1{font-size:13vw;line-height:.94}
+  .hm-first .hm-pair{flex:none;height:56vw;max-height:330px;margin-top:14px;grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .hm-pair figcaption{font-size:16px;padding:8px 10px 0 0}
+  .hm-first .hm-pair{height:auto;min-height:0;max-height:none}.hm-first .hm-pair figure>div{flex:none;height:52vw}
+  .hm-face{object-position:50% 12%}.hm-bird{object-position:60% 60%}
+  .hm-under{grid-column:1/-1;margin:14px 0 0;padding:16px 18px;gap:10px}.hm-under .hm-open{display:none}.hm-since{margin:0}
+  .hm-night{height:72vw;object-position:8% 50%}
+  .hm-before{grid-template-columns:1fr;gap:18px;margin-top:24px}.hm-before p{padding:0}
+  .hm-julia{font-size:12vw;margin-top:36px}
+  .hm-after{flex-direction:column;align-items:flex-start;gap:18px}
+  .hm-place figure:first-child img{object-position:50% 50%}
+  .hm-then,.hm-place{height:auto;min-height:0;grid-template-columns:1fr;gap:20px;margin-inline:-18px}
+  .hm-then figure>div,.hm-place figure>div{flex:none;height:64vw}.hm-then figcaption,.hm-place figcaption{padding-inline:18px;min-height:0}
+  .hm-place figure+figure>div{height:104vw}
+  .hm-visit .wrap{grid-template-columns:1fr}
+}
+/* closer rhythm around the week and the plate */
+@media(min-width:761px){#week.sec{padding-bottom:36px}#plate.sec{padding-top:36px;padding-bottom:56px}}
+.hm-now{display:none}
+@media(max-width:760px){.hm-now{display:block;margin-top:12px;font-weight:700;color:var(--blue)}.hm-now a{display:inline-block;padding-block:6px}.hm-under .hm-today{display:none}}
+/* before (or without) JavaScript the big lines still fit a phone */
+@media(max-width:760px){h1.hm-fit{font-size:9.6vw}}
+@media(scripting:none) and (max-width:760px){.hm-julia{font-size:9vw}}
+@media(min-width:1061px){.hm-under .hm-open{display:none}} /* the header already says it */
+@media(min-width:761px) and (max-width:1060px){.hm-first figcaption{font-size:16px}}

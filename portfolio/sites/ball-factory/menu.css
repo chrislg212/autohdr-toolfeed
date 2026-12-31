@@ -1,0 +1,182 @@
+/* Menu page. Lists on the left, one round plate on the right; matcha is a green flood, the cups at the end stand in foam. */
+/* The o with a bar in Hōji is missing from the shared Zen Maru files; made from its own o and bar */
+@font-face{font-family:"Zen Maru";src:url(data:font/woff2;base64,d09GMgABAAAAAAJcABAAAAAABQwAAAIHAAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbIBwgBmAANBEICnCBCwE2AiQDCAsGAAQgBYNIByAXJBgGGw4EIC4GcjI+VWLAIS4xNcdbqIXbz6jF83z7tftmBpWEJzwT1ULRSMp7tmVaItGgauX/zzr/za9fVhscQbYDWNtQ83z6uT3Uq1ZCFW2iFv9C07SlwtHohG7SiKtYHVlDZZn/iHvrTrtAgCeIOKFLIIGlSaBJu2TWvHkt0LaDRpFHlN6qyF4ei3VyFoJxQPA2Ri3BIKfnmwvkNOgAjIxb3eWLAUpf2QRu2rZ5hmYNj7o/25EYJJdcJd20nsIPBPJetmBNEgUV85KCeSlrQNOE3HXytv9XAZEOIyigoWId2AOgAer0+Oiof70qmNvNJF4uoM/nunhTMFejcAZ9GdBGo6BgTCbRbEy+9IJUZt0i815SAlFUJ1HqZtv7/ebZdWilr7fb61/7C8W3ACCI495w8xjYwn96k0oC3rYE8NEqhUL3y0vJg0EFhNaTn1A/BRTyhQAASpWgLChAUKxLguBsyL2kNAN4BYmx64fFpHes9v15G8MBC9m9cNBmzo0ZTBGbRCByEZrqmhoIFyIO4YWjI2xRbB7CnMElkjAIQx6XyGBzEPJELpfJ0VJTI5BAykOrYhg0NQKDQaDi8Aw6l6Mm/lJXaFxAXeEg2S0OS+LRnHAEHhXF1lBVV9fQ9jK1QwoytzCHWYFbtDmkYxlhZZb4JFq7oHZkGvIrm6F+hv9f1C4gACCPoZLwAA==) format("woff2");font-weight:500;unicode-range:U+14D}
+@font-face{font-family:"Zen Maru";src:url(data:font/woff2;base64,d09GMgABAAAAAAJkABAAAAAABRgAAAIOAAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbIBwgBmAANBEICnCBCwE2AiQDCAsGAAQgBYNUByAXJBgGGxoEIK4GbGM42iHWySjHWJZSPNxjRaPXHFo/p3Hx8LXf79zdRVxC0miWaGKNFP+HkgmNkjWSIMF0qLyfX5vvUM+mmvCG/8PeIVoJnby6TksrfQ0IsIhaT0Y9JajJlCjUTyNWtrwvLJnqhEIf0nDnVURpy3/Evb+/qf+L5e8eUyJ7UZdFYaATA0k4wQW0QMcySXcat6AzSqV/QqAdEPw3Wo3TorZ32z0QKFAh0NJf8nN6NJDuuYCjsNu4ogkDXepsp2sAfXSik5lqSo0CCIiv9GAaGwkZ/dgC/TimgaII4qTiH/r/ChCiAiCBgoxFYAWAAsjd7aLb+0xllV2EcM8VMWUdwgjuiWoPis27bJppt8mQbLGsp1KaypaWkWKnXkcUCRdCDunvslh+jm61vQNAIGw+3smZPP0n0PwjPj4RAsB375u5aqrTQWiUQFBq86l8yswc/wIAkIoAaYQZkkXs9kBDTc6wRWnBE6QYJn0xafaO2YY/LJZDgw1GI727RvMxUIIYTye0NeJCL8gvKECvh1jSm1g60OuYOrnSq0EXBG1Or+DK9gSdnOnZERcXjLMkH5812gVxNeM1h/Z81hBa21laQQcXZz4vK4HHntiqeBPHg+YVoZ2FAC8/v4CUiYoug9S4zDwdD2p9WG0lA/HGNBxRl9ZfFLKJtYrGFtGN+v13yD8x/5UAAgBEMckdbwAA) format("woff2");font-weight:700;unicode-range:U+14D}
+:root{--bar:150px;--gap:clamp(28px,3.6vw,56px)}
+html{scroll-padding-top:calc(var(--bar) + 14px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* Section names, always in view. The ring slides to where you are. */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;height:var(--bar);padding:var(--head) calc(var(--side) + 124px) 6px var(--side);background:var(--matcha);transition:background-color .2s}
+.bar[data-tone=wall]{background:var(--wall)}
+.bar[data-tone=foam]{background:var(--foam)}
+.bar nav{flex:0 1 auto;min-width:0}
+.names{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:-13px}
+.names::-webkit-scrollbar{display:none}
+.names a{position:relative;z-index:1;display:flex;align-items:center;min-height:46px;padding:2px 13px 0;font:600 20px/1 var(--stencil);letter-spacing:.045em;text-transform:uppercase;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.names a:focus-visible{outline-offset:-5px;box-shadow:none;border-radius:99px}
+.names .off::after{content:"";width:9px;height:9px;margin:-2px 0 0 7px;border:2px solid;border-radius:50%;opacity:.75}
+.names .ring{position:absolute;left:0;top:1px;height:44px;border:2px solid var(--burnt);border-radius:99px;background:var(--rice);transition:transform .25s var(--ease),width .25s var(--ease)}
+@media(hover:hover){.names a:hover{text-decoration:underline;text-decoration-thickness:2px}}
+
+.find{flex:1 0 170px;max-width:270px;display:flex;align-items:center;position:relative}
+.find label{flex:1;position:relative;display:flex;align-items:center}
+.find label svg{position:absolute;left:13px;pointer-events:none}
+.find input{width:100%;height:46px;padding:0 16px 0 44px;border:2px solid var(--burnt);border-radius:99px;background:var(--rice);color:var(--burnt);font:500 17px/1 var(--plain);-webkit-appearance:none;appearance:none}
+
+.find input:focus-visible{border-radius:99px;outline-offset:1px;box-shadow:none}
+.find input::placeholder{color:var(--burnt);opacity:1}
+.find input::-webkit-search-cancel-button{display:none}
+.find .open,.find .shut{display:none}
+.searching .find .shut{display:block;position:absolute;right:12px;min-height:44px;padding:0 6px;border:0;background:none;font-weight:700;text-decoration:underline;cursor:pointer}
+.searching .find input{padding-right:70px}
+
+.intro{display:flex;flex-wrap:wrap;gap:0 14px;padding:14px var(--side) 0;background:var(--matcha)}
+.intro h1{font-size:17px;line-height:1.6}
+
+/* One section: title, dishes in two columns, plate */
+.part{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,30vw,520px);grid-template-rows:auto 1fr;column-gap:var(--gap);padding:92px var(--side) 0;scroll-margin-top:-72px;overflow-x:clip}
+.head{grid-column:1}
+.head h2{font-size:clamp(46px,5.9vw,104px);margin-left:-.04em}
+.ja{font:500 .27em/1 var(--plain);letter-spacing:.08em;text-transform:none;white-space:nowrap;vertical-align:.12em;margin-left:.3em}
+.when{margin-top:12px;font-weight:700}
+.when b{margin-left:10px}
+.when b::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:2.5px solid;border-radius:50%}
+@media(min-width:900px){.when,.head .quiet{display:inline-block}.when{margin-right:14px}}
+/* two columns that share their rows, so names line up across the page */
+.dishes{grid-column:1;align-self:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(var(--n),auto);grid-auto-flow:column;column-gap:48px;margin-top:22px}
+/* a dish: its name with the text right under it, prices in their own column */
+.dish{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-content:start;align-items:baseline;padding:10px 0 11px;scroll-margin-top:calc(var(--bar) + 30px)}
+.top{display:contents}
+.top .name{grid-area:1/1}
+.top .price{grid-area:1/2/3/3}
+.dish>p{grid-area:2/1}
+.picks{grid-column:1/-1}
+.picks li{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.name{font-size:clamp(18.5px,1.18vw,22px);font-weight:700;line-height:1.35;text-decoration:none;text-wrap:balance}
+a.name::after{content:"";position:absolute;inset:0 -10px;border-radius:14px}
+a.name:focus-visible{outline:0;box-shadow:none}
+a.name:focus-visible::after{outline:3px solid var(--burnt);outline-offset:-1px}
+.dish .price{flex:none;font-size:clamp(21px,1.32vw,25px);line-height:1.2}
+.two{display:grid;justify-items:end}
+.two>span{white-space:nowrap}
+.two small{font:500 15px/1 "Zen Maru",sans-serif;letter-spacing:0;margin-right:5px}
+.dish p,.picks{font-size:clamp(15.5px,.96vw,18px)}
+.dish p{line-height:1.42;color:var(--burnt-soft);max-width:44ch}
+.away{font-weight:700;color:var(--burnt);white-space:nowrap}
+.picks{margin-top:2px}
+.picks li{line-height:1.5}
+.dish .picks .price{font-size:19px}
+@media(hover:hover){.dish.on .name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.24em;text-decoration-color:var(--matcha)}}
+
+/* The plate: a photo, or the dish's name pressed into the ring like their own mark */
+.plate{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:calc(var(--bar) + 16px)}
+.disc{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--foam);container-type:inline-size}
+.disc img{width:100%;height:100%;object-fit:cover}
+.disc img[src*="-bento."]{object-position:50% 100%} /* the main dish lies at the front of the box */
+.disc img[src*="muscadet"]{object-position:50% 20%}
+.stamp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:max-content;margin:auto;font:400 calc(var(--f)*1cqw)/.98 var(--stencil);letter-spacing:.045em;text-transform:uppercase}
+.disc:has(.stamp)::after{content:"";position:absolute;inset:3.2%;border:3px solid;border-radius:50%}
+.disc:has(.stamp){background:var(--matcha)}
+.plate figcaption{margin-top:12px;text-align:center;font-size:17px}
+.plate figcaption .price{font-size:20px;margin-left:8px}
+.new img,.new .stamp,.new.disc::after{animation:press .16s var(--ease)}
+@keyframes press{from{opacity:.2;transform:scale(1.05)}}
+
+/* Matcha: the page starts inside the bowl and leaves over its rim */
+#matcha{padding-top:26px;padding-bottom:104px;background:var(--matcha);border-radius:0 0 50% 50%/0 0 90px 90px}
+#matcha .dish p,#matcha .quiet{color:var(--burnt)}
+#matcha .disc:has(.stamp){background:var(--rice)}
+#matcha .on .name{text-decoration-color:var(--burnt)}
+
+/* Soups and noodles sit in a pale bowl, so the page goes green, wall, foam, wall, foam */
+.bowl{margin-top:104px;padding-bottom:104px;background:var(--foam);border-radius:50%/90px}
+.bowl .dish p,.bowl .quiet{color:var(--burnt)}
+.bowl .on .name{text-decoration-color:var(--matcha-deep)}
+
+/* Coffee and cold drinks stand in foam; a coffee's plate is the cup seen from above */
+.cups{margin-top:110px;padding-bottom:100px;background:var(--foam);border-radius:50% 50% 0 0/90px 90px 0 0}
+.cups .dish p,.cups .quiet{color:var(--burnt)}
+#coffee .disc:has(.stamp){background:var(--burnt);color:var(--rice)}
+.cups .on .name{text-decoration-color:var(--matcha-deep)}
+
+/* Search answers */
+#found{background:var(--foam);padding-top:40px;padding-bottom:110px;min-height:78vh}
+#found .said{font-size:26px;font-weight:700;line-height:1.35;max-width:32ch;text-wrap:balance}
+#found .dish p{color:var(--burnt)}
+#found .on .name{text-decoration-color:var(--matcha-deep)}
+#found .said a,#found .more a{white-space:nowrap}
+#found .more{margin:8px 0 18px;max-width:58ch}
+.from{font-weight:700;color:var(--matcha-deep);white-space:nowrap}
+
+.swipe{display:none}
+@media(max-width:1380px){.names{margin-left:-9px}.names a{padding-inline:9px}.find{flex-basis:150px}}
+@media(max-width:1180px){.dishes{display:block}.names{-webkit-mask:linear-gradient(90deg,#000 90%,#0000);mask:linear-gradient(90deg,#000 90%,#0000);padding-right:50px}}
+
+@media(max-width:899px){
+  :root{--bar:126px}
+  .bar{padding:var(--head) 0 4px 0;gap:0}
+  .names{margin:0;padding:0 40px 0 4px;-webkit-mask:linear-gradient(90deg,#000 88%,#0000);mask:linear-gradient(90deg,#000 88%,#0000)}
+  .names a{padding-inline:12px;min-height:44px;font-size:20px}
+  .names .ring{height:42px}
+  .find{order:-1;flex:none}
+  .find label,.find .shut{display:none}
+  .find .open{display:grid;place-items:center;width:48px;height:44px;margin-left:4px;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
+  .finding .bar nav,.finding .find .open{display:none}
+  .finding .find{flex:1;max-width:none;padding:0 14px}
+  .finding .find label{display:flex}
+  .finding .find .shut{display:block;position:absolute;right:26px;min-height:44px;padding:0 6px;border:0;background:none;font-weight:700;text-decoration:underline}
+  .find input{padding-right:70px}
+  .intro{padding:10px 20px 0;display:block}
+  .intro h1{display:inline;font-size:16px}.intro p{display:inline;margin-left:8px}
+  .part{grid-template-columns:minmax(0,1fr) 40vw;grid-template-rows:auto;column-gap:14px;padding:64px 20px 0;scroll-margin-top:-40px}
+  .head{align-self:center}
+  .head h2{font-size:clamp(42px,12.4vw,58px)}
+  .ja{display:block;margin:10px 0 0;font-size:17px}
+  .plate{position:static;grid-row:1;margin-right:-34px}
+  .plate figcaption{font-size:15px;line-height:1.35;padding-right:30px;margin-top:8px}
+  .dishes{grid-column:1/-1;margin-top:14px}
+  .dish{padding:9px 0 10px;min-height:46px}
+  .name{font-size:18px}.dish .price{font-size:20px}
+  .dish p,.picks{font-size:15px}
+  #matcha{padding-top:18px;padding-bottom:70px;border-radius:0 0 50% 50%/0 0 46px 46px}
+  .bowl{margin-top:68px;padding-bottom:72px;border-radius:50%/46px}
+  .cups{margin-top:72px;padding-bottom:72px;border-radius:50% 50% 0 0/46px 46px 0 0}
+  /* Food first on a phone: a tray of round plates you push along with a thumb */
+  .many .head{grid-column:1/-1}
+  .many .plate{display:none}
+  .many .swipe{grid-column:1/-1;display:flex;gap:14px;margin:16px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe li{flex:0 0 56vw;max-width:260px;scroll-snap-align:center;text-align:center;font-size:15.5px;line-height:1.35}
+  .swipe .disc{margin-bottom:8px}
+  .swipe a,.swipe div.plated{display:block;text-decoration:none}
+  .swipe .price{font-size:18px;margin-left:5px}
+  #found{padding-top:26px}
+  #found .head{grid-column:1/-1;align-self:start}
+  #found .plate{display:none}
+  #found{align-content:start}
+  #found.none .plate{display:block;grid-row:auto;grid-column:1/-1;width:62vw;max-width:300px;margin:26px auto 0}
+  #found.none .plate figcaption{padding:0}
+  #found .said{font-size:21px}
+}
+@media(min-width:640px) and (max-width:899px){.dishes{display:grid;column-gap:32px}.plate{margin-right:0}.plate figcaption{padding:0}.part{grid-template-columns:minmax(0,1fr) 34vw}}
+@media print{.bar,.plate{display:none}}
+/* A section with no photo of its own has no plate on a phone */
+@media(max-width:899px){.part:not(.many) .plate:has(.stamp){display:none}.part:not(.many):has(.plate .stamp) .head{grid-column:1/-1}}
+#matcha{scroll-margin-top:0}
+/* dishes fade out under the section names instead of being sliced */
+.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:inherit;-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000);pointer-events:none}
+/* on a laptop every price stands in the one price column, also when a dish has three or four */
+@media(min-width:900px){
+  .picks{grid-area:1/2/3/3;margin:0}
+  .picks.long{grid-area:auto/1/auto/3;margin-top:4px}
+  .picks li{justify-content:flex-end;gap:9px;line-height:1.2}
+  .picks li span:first-child{font-size:15px}
+  .dish .picks .price{font-size:clamp(21px,1.32vw,25px)}
+}
+/* the bar with the section names already covers what scrolls under the header */
+.stick::after{display:none}
+
+/* several prices beside a dish never push its text down */
+.dish{grid-template-rows:auto 1fr}

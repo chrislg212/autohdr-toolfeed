@@ -1,0 +1,108 @@
+/* The week. Red names the food, blue marks the chosen day. */
+.wk{min-height:0}
+.wk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:4px solid var(--blue)}
+.wk-days button{padding:12px 6px 12px 14px;min-height:44px;line-height:1.25;white-space:nowrap;border-left:1px solid var(--line)}
+.wk-days button:first-child{border-left-color:transparent}
+.wk-n{display:block;font-weight:800;font-size:18px}
+.wk-n i{font-style:normal;font-weight:500;font-size:15px;margin-left:6px}
+.wk-n .s{display:none}
+.wk-f{display:block;font-size:16px;color:var(--soft)}
+.wk-days [aria-pressed=true]{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.wk-days [aria-pressed=true] .wk-f{color:inherit}
+.wk-days :focus-visible{position:relative;z-index:1}
+@media(hover:hover){.wk-days [aria-pressed=false]:hover{background:#eef1fa}}
+.wk-stage{display:grid;overflow:clip}
+.wk-day{grid-area:1/1;min-width:0;min-height:0;visibility:hidden}
+.wk-day.on{visibility:visible}
+.wk-st{color:var(--soft);font-weight:700}.wk-st.on{color:var(--red)}
+.wk-tel{white-space:nowrap}
+
+/* home */
+.wk-full{--word:clamp(104px,17vh,168px);--low:clamp(344px,43vh,460px);--tall:.36}
+.wk-full h2{margin-bottom:20px}
+.wk-full .wk-day{display:grid;grid-template:max-content var(--word) minmax(var(--low),auto)/minmax(0,1.06fr) minmax(0,1.2fr) minmax(0,1fr);column-gap:var(--gap)}
+.wk-full .wk-when{grid-column:1/-1;padding:16px 0 4px;font-size:18px}
+.wk-word{grid-column:1/-1;display:flex;align-items:center;white-space:nowrap;color:var(--red);font-weight:900;line-height:.8;letter-spacing:-.02em;text-transform:uppercase;text-wrap:nowrap}
+/* Wednesday: there is no photo of the oxtails, so the word is the picture and takes more of the same box. The lunch days do too. */
+.wk-full .wk-big{grid-template-rows:max-content calc(var(--word)*(1 + var(--tall))) minmax(calc(var(--low) - var(--word)*var(--tall)),auto)}
+.wk-facts{padding-right:12px;padding-top:4px}
+.wk-price{font-weight:850;font-size:clamp(38px,3.4vw,52px);line-height:1;margin-bottom:10px}
+.wk-facts ul{margin-top:14px}
+.wk-facts li{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);line-height:1.35;font-size:16px}
+.wk-facts li .wk-st{display:block}
+.wk-pic{position:relative;min-height:0;min-width:0;overflow:hidden;background:var(--black)}
+.wk-pic img{position:absolute;inset:0}
+.wk-pic figcaption{position:absolute;left:0;bottom:0;max-width:96%;background:var(--white);padding:8px 14px 6px 0;line-height:1.25;font-size:16px}
+.wk-pic figcaption b{font-weight:850;white-space:nowrap;margin-left:.3em}
+.wk-pic.wk-wide{grid-column:2/4}
+.wk-two{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+
+/* Wednesday in the colors of the sign */
+.wk-full .wk-ox{background:var(--yellow);padding-inline:28px;grid-template-columns:minmax(0,1fr) minmax(300px,30%);column-gap:48px}
+.wk-say{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:36px;align-items:start;color:var(--blue);padding-top:14px}
+.wk-say>b{font-weight:900;font-size:clamp(116px,10.4vw,164px);line-height:.8;letter-spacing:-.05em;padding-top:.03em}
+.wk-say p{font-weight:850;font-size:clamp(33px,2.85vw,43px);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+.wk-say small{display:block;font-weight:500;font-size:17px;letter-spacing:0;line-height:1.3;margin-top:14px}
+.wk-ox .wk-facts{padding:8px 0 0}.wk-ox .wk-facts ul{margin:0}
+.wk-ox .wk-facts li{border-color:var(--blue)}.wk-ox .wk-facts li:first-child{border-top:0}
+.wk-ox .wk-st{color:inherit;font-weight:800}
+.wk-cake{display:flex;align-items:center;gap:14px;border-top:1px solid var(--blue);padding-top:12px;line-height:1.3;font-size:16px}
+.wk-cake img{width:112px;height:70px;flex:none}
+
+@media(max-height:800px) and (min-width:1061px){
+  .wk-full{--word:clamp(92px,14vh,112px);--low:338px;--tall:.6}
+  .wk-full h2{font-size:42px;margin-bottom:12px}.wk-full .wk-days button{padding-block:8px}.wk-full .wk-when{padding-top:11px}
+}
+
+/* menu page: one slim strip */
+.wk-band .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.wk-band h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wk-band .wk-days{border-bottom-width:3px}
+.wk-band .wk-days button{display:flex;align-items:center;gap:7px;padding:0 4px 0 11px;height:46px}
+.wk-band .wk-n{font-size:16px}.wk-band .wk-n .l{display:none}.wk-band .wk-n .s{display:inline}
+.wk-band .wk-n i{margin-left:5px}
+.wk-band .wk-f{font-size:15px;overflow:hidden;text-overflow:ellipsis}
+.wk-band .wk-day{display:flex;gap:clamp(24px,3vw,48px);height:92px;align-items:center;border-bottom:1px solid var(--line)}
+.wk-bi{display:flex;align-items:center;gap:14px;line-height:1.3;font-size:16px}
+.wk-bi img{width:118px;height:76px;flex:none}
+.wk-bi p>b:first-child{display:block;font-size:20px;font-weight:850;line-height:1.2;white-space:nowrap}
+.wk-bw{font-weight:900;font-stretch:112%;font-size:58px;line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:var(--red)}
+.wk-bi .wk-st{white-space:nowrap;margin-left:4px}
+
+@media(max-width:1060px) and (min-width:761px){
+  .wk-full{--low:410px}
+  .wk-days .wk-f{white-space:normal;font-size:15px}.wk-n .l{display:none}.wk-n .s{display:inline}
+  .wk-band .wk-f{display:none}.wk-band .wk-day{gap:22px}.wk-bi img{width:84px}.wk-bw{font-size:42px}
+}
+@media(max-width:760px){
+  .wk-days button,.wk-band .wk-days button{display:block;padding:7px 0 6px;height:54px;text-align:center;border-left:0}
+  .wk-n,.wk-band .wk-n{font-size:16px;line-height:1.2}.wk-n .l{display:none}.wk-n .s,.wk-band .wk-n .s{display:block}
+  .wk-n i,.wk-band .wk-n i{display:block;margin:0}
+  .wk-f,.wk-band .wk-f{display:none}
+  .wk-full{--word:84px}
+  .wk-full .wk-day,.wk-full .wk-big{display:grid;grid-template:auto var(--word) 230px auto/1fr 1fr;gap:0 10px;align-content:start}
+  .wk-full .wk-big{grid-template-rows:auto 100px 214px auto}
+  .wk-full .wk-ox{padding-inline:14px}
+  .wk-say{grid-column:1/-1;grid-row:3;grid-template-columns:1fr;padding-top:10px;align-content:start}
+  .wk-say>b{font-size:64px;margin-bottom:12px}.wk-say p{font-size:clamp(20px,6.1vw,25px)}.wk-say small{font-size:16px;margin-top:6px}
+  .wk-ox .wk-facts{padding:14px 0 0}.wk-ox .wk-facts li:first-child{border-top:1px solid var(--blue)}
+  .wk-full .wk-when{padding-top:12px;font-size:16px;white-space:nowrap}
+  .wk-two{grid-template-rows:1fr}.wk-two .wk-pic+.wk-pic{display:none}
+  .wk-full .wk-pic,.wk-full .wk-two{grid-row:3}
+  .wk-full .wk-pic.wk-wide{grid-column:1/-1}
+  .wk-full .wk-two .wk-pic{grid-row:auto}
+  .wk-facts{grid-column:1/-1;grid-row:4;padding:14px 0 0}
+  .wk-pic figcaption{max-width:100%;font-size:15px;padding-right:8px}
+  .wk-band .wk-day{flex-wrap:wrap;gap:8px 20px;height:186px;align-content:center}
+  .wk-bi{gap:12px}.wk-bi img{width:92px;height:54px}.wk-bw{font-size:36px}.wk-bi .wk-st{display:block;margin:0}
+  .wk-bi p>b:first-child{font-size:18px;white-space:normal}
+}
+
+/* a link to #week lands on the heading, so the whole day fits under the header */
+#week:has(.wk-full){scroll-margin-top:-52px}
+@media(min-height:801px) and (min-width:1361px){
+  .wk-say>b{font-size:clamp(164px,9.4vw,176px)}.wk-say p{font-size:clamp(45px,2.75vw,52px)}
+  .wk-cake{padding-top:14px}.wk-cake img{width:176px;height:112px}
+}
+@media(max-width:359px){.wk-full .wk-when{font-size:15px;letter-spacing:-.045em;font-stretch:88%}}
+@media(max-width:760px){#week:has(.wk-full){scroll-margin-top:-34px}}

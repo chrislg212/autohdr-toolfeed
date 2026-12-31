@@ -1,0 +1,112 @@
+@font-face { font-family: Cabin; src: url(fonts/cabin-normal.woff2) format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap }
+@font-face { font-family: Cabin; src: url(fonts/cabin-italic.woff2) format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap }
+
+:root {
+  --night: #06110c;       /* the page */
+  --moss: #0d2219;        /* one step lighter, for anything that must lift off the page */
+  --pale: #e9f1e5;        /* main text, 16:1 */
+  --soft: #b4cabd;        /* second text, 10:1 */
+  --teal: #4fb3a0;        /* the line, 7.6:1 */
+  --pink: #ff7ab0;        /* only "Pick your garnish" */
+  --font: Cabin, "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+  --edge: max(clamp(22px, 6vw, 104px), env(safe-area-inset-left, 0px));   /* left and right margin of every section */
+  --line: 2px;            /* thickness of the stair line */
+  --drop: 11px;           /* how far the header goes down at each step; 0 once scrolled */
+  --head: 104px;          /* room the header needs at the top of a page */
+  --out: cubic-bezier(.23, 1, .32, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box }
+html { background: var(--night); color: var(--pale); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-padding: 84px 0 24px; overflow-x: clip }
+body { margin: 0; font: 400 18px/1.55 var(--font); letter-spacing: .005em; overflow-x: clip; -webkit-font-smoothing: antialiased }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+h1, h2, h3 { font-weight: 600; line-height: 1 }
+img { display: block; max-width: 100% }
+a { color: inherit; touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--pale); outline-offset: 4px; box-shadow: 0 0 0 4px var(--night) }
+
+.t { display: inline-block; fill: currentColor; overflow: visible; flex: none }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip { position: fixed; z-index: 60; left: 16px; top: -80px; padding: 12px 18px; background: var(--pale); color: var(--night) }
+.skip:focus { top: 12px }
+
+/* Main button. The stepped corners are those of the frames on the bar's printed menu. */
+.btn {
+  --s: 6px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px;
+  background: var(--teal); color: var(--night); font-weight: 700; font-size: 18px; text-decoration: none; user-select: none; white-space: nowrap;
+  clip-path: polygon(0 calc(2*var(--s)), var(--s) calc(2*var(--s)), var(--s) var(--s), calc(2*var(--s)) var(--s), calc(2*var(--s)) 0,
+    calc(100% - 2*var(--s)) 0, calc(100% - 2*var(--s)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(2*var(--s)), 100% calc(2*var(--s)),
+    100% calc(100% - 2*var(--s)), calc(100% - var(--s)) calc(100% - 2*var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - 2*var(--s)) calc(100% - var(--s)), calc(100% - 2*var(--s)) 100%,
+    calc(2*var(--s)) 100%, calc(2*var(--s)) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - 2*var(--s)), 0 calc(100% - 2*var(--s)));
+  transition: transform .14s var(--out), background-color .14s;
+}
+.btn:active { transform: scale(.97) }
+.btn:focus-visible { outline: 3px solid var(--night); outline-offset: -8px; box-shadow: none; background: var(--pale) }
+/* Second button: words on a piece of the line. */
+.link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 7px; white-space: nowrap }
+.link:active { color: var(--teal) }
+
+/* Header: the bar's logo, one line going down like stairs, stretched across the window. Every step carries one thing. */
+.stair { position: fixed; z-index: 40; inset: 0 0 auto 0; display: flex; padding-top: env(safe-area-inset-top); pointer-events: none }
+.stair::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 108px; background: linear-gradient(rgba(6,17,12,.86), rgba(6,17,12,.6) 55%, transparent); transition: opacity .2s }
+.stair::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 78px; background: linear-gradient(var(--night) 74%, transparent); opacity: 0; transition: opacity .2s }
+.down .stair::before { opacity: 0 }
+.down .stair::after { opacity: 1 }
+.step { position: relative; flex: 1 1 0; display: flex; align-items: flex-end; height: 50px; padding: 0 12px 0 22px; border-bottom: var(--line) solid var(--teal);
+  transform: translateY(calc(var(--i, 0) * var(--drop))); transition: transform .28s var(--out); white-space: nowrap }
+.step:first-of-type { padding-left: var(--edge) }
+.step::after { content: ""; position: absolute; right: 0; top: 100%; width: var(--line); height: calc(var(--drop) + var(--line)); margin-top: 0; background: var(--teal); transition: height .28s var(--out) }
+.step:last-of-type::after { display: none }
+.step > a, .step > span { pointer-events: auto; display: flex; align-items: flex-end; min-height: 46px; min-width: 44px; padding-bottom: 9px; line-height: 1; font-size: 17px; font-weight: 600; text-decoration: none; color: var(--pale) }
+.step .t { font-size: 27px }
+.step a[aria-current] { color: var(--teal) }
+.down { --drop: 0px }
+/* Without scripts nothing can tell that the page has moved, so the header is flat and solid from the start. */
+html:not(.js) .stair { --drop: 0px }
+html:not(.js) .stair::before { opacity: 0 }
+html:not(.js) .stair::after { opacity: 1 }
+@media (hover: hover) and (pointer: fine) {
+  .step a:hover { color: var(--teal) }
+  .btn:hover { background: #6fcab8 }
+  .link:hover { color: var(--teal) }
+}
+
+/* The menu's header has eight steps; FAQ leaves it when they would crowd. It is still in the footer. */
+@media (min-width: 760px) and (max-width: 1100px) { .step.extra { display: none } .menu .step.last { --i: 6 !important } }
+@media (min-width: 760px) and (max-width: 1000px) { .menu .step:has(+ .extra)::after { display: none } }
+
+/* Phone: name and tonight on top; the bottom line holds what a thumb needs. */
+.thumb { display: none }
+@media (max-width: 759px) {
+  :root { --drop: 9px; --head: 82px; --edge: 22px }
+  .down { --drop: 0px }
+  .step.wide { display: none }
+  .stair::before { height: 64px }
+  .step:last-of-type { --i: 1 !important }
+  .step { height: 46px; padding: 0 8px 0 14px }
+  .step > a, .step > span { font-size: 16px }
+  .step .t { font-size: 24px }
+  html { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)) }
+  .thumb a { min-width: 44px }
+  .thumb { position: fixed; z-index: 40; inset: auto 0 0 0; display: flex; padding: 26px 0 env(safe-area-inset-bottom); background: linear-gradient(transparent, var(--night) 42%); pointer-events: none }
+  .thumb a { position: relative; pointer-events: auto; flex: 1 1 0; display: flex; align-items: center; justify-content: center; height: 54px; border-top: var(--line) solid var(--teal); font-size: 17px; font-weight: 700; text-decoration: none; user-select: none }
+  .thumb a + a { margin-top: 10px; height: 44px }
+  .thumb a + a::before { content: ""; position: absolute; left: 0; bottom: 100%; width: var(--line); height: calc(10px + var(--line)); background: var(--teal) }
+  .thumb a:active { color: var(--teal) }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)) }
+}
+@media (max-width: 359px) { .step .t { font-size: 20px } .step > a, .step > span { font-size: 15px } }
+
+/* The line inside a page. .tread carries something; .riser leads to the next thing. */
+.tread { border-bottom: var(--line) solid var(--teal) }
+.riser { width: var(--line); background: var(--teal) }
+
+.foot { padding: 72px var(--edge) 40px; font-size: 17px; color: var(--soft) }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0 30px }
+.foot li a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--pale); text-decoration: none }
+.foot p { margin-top: 18px; max-width: 60ch }
+@media (hover: hover) and (pointer: fine) { .foot a:hover { color: var(--teal) } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important } }

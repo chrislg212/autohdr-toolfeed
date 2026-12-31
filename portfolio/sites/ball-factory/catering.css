@@ -1,0 +1,189 @@
+/* Catering. One round thing per screen. Laptop first; phone from 899px down at the end. */
+main{overflow:clip}
+main section p{text-wrap:pretty}
+.lead{font-size:clamp(19px,1.6vw,24px);line-height:1.5;max-width:25em}
+.go{margin-top:30px}
+.jump{display:flex;flex-wrap:wrap;gap:0 30px;margin-top:16px}
+.jump a{padding:10px 0;font-weight:700}
+.tell{font-size:20px;line-height:1.3}
+.tell .price{font-size:2.7em;line-height:1;margin-right:.08em}
+
+/* 1. The tray of Sushi Bombs stays while the words pass, and turns with the scroll */
+.bombs{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:5vw;padding:0 calc(var(--side) + 1vw) 0 var(--side)}
+.spin{--d:min(46vw,calc(100svh - var(--head) - 74px),720px);grid-column:2;grid-row:1/3;position:sticky;top:calc(var(--head) + 40px);align-self:start;width:var(--d);height:var(--d);border-radius:50%;background:#0b0c10;padding:13px;margin-bottom:34px;box-shadow:0 26px 40px -18px rgb(43 26 16/.5)}
+.spin img{width:100%;height:100%;object-fit:cover;object-position:49% 50%;border-radius:50%}
+.first{grid-column:1;min-height:100svh;padding:calc(var(--head) + 40px) 0 40px;display:flex;flex-direction:column;justify-content:center}
+.first h1{font-size:min(12.4vw,27svh);margin:0 0 26px -.03em}
+.four{grid-column:1;min-height:92svh;padding:60px 0 60px;display:flex;flex-direction:column;justify-content:center}
+.four h2{margin-bottom:16px}
+.four>p:not(.jump){max-width:27em}
+.four ul{margin-top:22px;max-width:480px}
+.four li{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0}
+.four .price{font-size:clamp(30px,3.2vw,50px);line-height:1}
+
+/* 2. Rules, once, early */
+.rules{background:var(--foam);padding:96px var(--side) 104px}
+.rules ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0 5vw;margin-top:44px}
+.rules .price{display:block;font-size:clamp(64px,7.4vw,124px);line-height:.95;margin-bottom:10px}
+.rules p{max-width:17em}
+
+/* 3. The mixed platter: their photo, taken apart into six sections */
+.mix{background:var(--matcha);padding:96px var(--side) 100px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5vw;align-items:center}
+.plate{width:min(47vw,82svh,710px);position:sticky;top:calc(var(--head) + 10px);align-self:start}
+.tray{width:100%;overflow:visible;filter:drop-shadow(0 22px 20px rgb(43 26 16/.35))}
+.tray .base{fill:#14110f}
+.tray .label{fill:none}
+.tray text{font:600 30px/1 var(--stencil);letter-spacing:.03em;text-transform:uppercase;text-anchor:middle;fill:var(--burnt);pointer-events:none}
+.tray .edge{fill:none;stroke:none;pointer-events:none}
+.js .wedge{cursor:pointer}
+.js .wedge .label{pointer-events:all}
+.wedge.words image{display:none}
+.wedge.words .label{fill:var(--rice);stroke:#14110f;stroke-width:9}
+.wedge.now .edge{stroke:var(--rice);stroke-width:7;stroke-linejoin:round}
+.wedge.words.now .edge{stroke:var(--matcha);stroke-width:9}
+@media(hover:hover){.wedge:hover .edge{stroke:var(--rice);stroke-width:4}}
+.how{margin:14px 0 18px;max-width:30em}
+.dishes{max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.nb{white-space:nowrap}
+.nb a{display:inline-block;padding:10px 0;margin:-10px 0}
+.dishes li,.dishes button{width:100%;min-height:54px;text-align:left;line-height:1.25}
+.js .dishes li{display:block}
+.dishes li,.dishes button{display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;align-content:center;align-items:center}
+.dishes button{padding:0;border:0;background:none;cursor:pointer;border-radius:27px}
+.dishes strong{font-weight:700;grid-area:1/2}
+.dishes small{font-size:15px;grid-area:2/2}
+.dishes .price{font-size:26px;grid-area:1/3/3}
+.dishes button::before{content:"";grid-area:1/1/3;width:22px;height:22px;border:2px solid var(--burnt);border-radius:50%;background:radial-gradient(closest-side,var(--burnt) 92%,transparent) center/0 0 no-repeat;transition:background-size .2s var(--ease)}
+.dishes button[aria-pressed=true]::before{background-size:12px 12px}
+.dishes strong{justify-self:start}
+.dishes .now strong{background:var(--rice);border-radius:99px;padding:0 9px;margin-left:-9px}
+@media(hover:hover){.dishes button:hover strong{text-decoration:underline;text-underline-offset:5px}}
+.sum{margin-top:22px}
+.total .price{font-size:clamp(60px,6vw,96px);line-height:1;margin-right:6px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.acts[hidden],.text[hidden]{display:none}
+.text{min-height:48px;padding:0 10px;border:0;background:none;text-decoration:underline;text-underline-offset:.22em;font-weight:700;cursor:pointer}
+.said{min-height:1.6em;margin-top:8px}
+
+/* 4. One big food per screen */
+.burg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5vw;align-items:center;padding:120px var(--side)}
+.burg figure{width:min(58vw,122svh,1100px)}
+.burg img{border-radius:50%;width:100%}
+.burg p{margin-top:20px;max-width:25em}
+.bento{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5vw;align-items:center;padding:40px var(--side) 120px}
+.bento figure{grid-column:2;grid-row:1;width:min(52vw,108svh,900px)}
+.bento img,.rice img,.s2 img{filter:drop-shadow(0 22px 18px rgb(43 26 16/.3))}
+.bento p{margin-top:16px;max-width:26em}
+.rice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5vw;align-items:center;padding:40px var(--side) 120px}
+.rice figure{width:min(56vw,1000px)}
+.rice .names{margin-top:18px;max-width:24em}
+.names span{white-space:nowrap}
+.rice .tell,.sweet .tell{margin-top:18px}
+.sweet{background:var(--foam);padding:110px var(--side)}
+.sweet>div{display:grid;align-items:center;gap:5vw}
+.s1{grid-template-columns:minmax(0,1fr) auto}
+.s1 img{grid-column:2;grid-row:1;width:min(54vw,960px);border-radius:50%}
+.s2{grid-template-columns:auto minmax(0,1fr);margin-top:40px}
+.s2 img{width:min(50vw,820px)}
+.sweet p:not(.tell){margin-top:12px;max-width:22em}
+
+/* 5. Every price, one press away */
+.prices{padding:120px var(--side) 90px}
+.prices>h2{margin-bottom:26px}
+.prices{display:grid;grid-template-columns:minmax(0,860px) minmax(0,1fr);gap:0 6vw}
+.prices>h2{grid-column:1}
+.groups{grid-column:1;min-width:0}
+.prices figure{grid-column:2;grid-row:1/3;position:sticky;top:calc(var(--head) + 30px);align-self:start;justify-self:end;width:min(100%,430px)}
+.prices figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+figcaption{margin-top:14px;text-align:center}
+summary{display:flex;align-items:center;gap:18px;min-height:68px;cursor:pointer;list-style:none;max-width:860px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:26px;height:26px;border:2px solid var(--burnt);border-radius:50%;transition:background-color .15s,box-shadow .15s}
+details[open] summary::before{background:var(--matcha);box-shadow:inset 0 0 0 4px var(--wall)}
+summary .wall{flex:1}
+summary .price{font-size:26px;white-space:nowrap}
+@media(hover:hover){summary:hover::before{background:var(--matcha)}}
+.in{padding:4px 0 44px 44px}
+.in>p{margin-bottom:12px}
+.in h3{font-weight:400;font-size:27px;margin:26px 0 8px;line-height:1.1}
+.in>h3:first-child{margin-top:4px}
+.in h3 .price{margin-left:10px}
+.rows{columns:2;column-gap:52px}
+.rows li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:7px 0;line-height:1.35}
+.rows small{display:block;font-size:15px;color:var(--burnt-soft)}
+.rows em{font-style:normal;font-weight:700;color:var(--matcha-deep)}
+.rows i{font-style:normal;color:var(--burnt-soft);font-size:15px;margin-left:6px;white-space:nowrap}
+.rows .price{font-size:23px;line-height:1.2}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:20px 52px}
+.sets .rows{columns:1}
+.pick{font-weight:700;margin-top:10px}
+
+/* 6. Ask */
+.end{background:var(--matcha);display:grid;grid-template-columns:1.25fr 1fr;gap:7vw;padding:110px var(--side) 120px;align-items:start}
+.end ul{margin-top:22px}
+.end li a{display:inline-block;padding:9px 0;font-weight:700;overflow-wrap:anywhere}
+.fine h3{font:600 24px/1.1 var(--stencil);letter-spacing:.05em;text-transform:uppercase;margin:0 0 4px}
+.fine p+h3{margin-top:22px}
+.fine p{max-width:34em}
+
+@media(max-width:1180px) and (min-width:900px){.mix{grid-template-columns:42vw minmax(0,1fr)}.dishes{grid-template-columns:1fr}.dishes li,.dishes button{min-height:44px}}
+
+@media(max-width:899px){
+  .bombs{display:block;padding:0 16px}
+  .spin{--d:min(100vw - 32px,46svh);position:relative;top:0;margin:calc(var(--head) + 2px) auto 0;padding:8px}
+  .first{min-height:0;padding:18px 0 0;display:block}
+  .first h1{font-size:min(21vw,96px);margin:0 0 6px}
+  .lead{font-size:17px}
+  .go{margin-top:16px}
+  .jump{margin-top:8px;gap:0 24px}
+  .four{min-height:0;padding:72px 0;display:block}
+  .four li{padding:7px 0}
+  .rules{padding:64px 16px 68px}
+  .rules ul{grid-template-columns:1fr;gap:18px;margin-top:24px}
+  .rules li{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}
+  .rules .price{font-size:50px;margin:0;line-height:1}
+  .mix{display:block;padding:64px 16px 68px}
+  .plate{position:static;width:100%;max-width:480px;margin:0 auto}
+  .side{margin-top:22px}
+  .how{margin:8px 0 10px}
+  .dishes{gap:0 16px}
+  .dishes li,.dishes button{grid-template-columns:auto auto 1fr;column-gap:8px;min-height:62px}
+  .dishes strong{grid-area:1/2/2/4}
+  .dishes .price{grid-area:2/2;line-height:1.15}
+  .dishes small{grid-area:2/3}
+  .dishes button::before{width:18px;height:18px}
+  .dishes button[aria-pressed=true]::before{background-size:10px 10px}
+  .dishes .price{font-size:21px}
+  .sum{margin-top:16px}
+  .burg,.bento,.rice{display:block;padding:72px 16px}
+  .bento,.rice{padding-top:0}
+  .burg figure,.bento figure,.rice figure{width:100%;margin-bottom:22px}
+  .sweet{padding:64px 16px}
+  .sweet>div{display:block}
+  .s1 img,.s2 img{width:100%;margin-bottom:18px}
+  .s2{margin-top:56px}
+  .prices{display:block;padding:72px 16px 60px}
+  .prices figure{position:static;width:min(100%,340px);margin:36px auto 0}
+  summary{gap:12px;min-height:60px}
+  summary .price{font-size:20px}
+  summary .wall{font-size:26px}
+  .in{padding:2px 0 34px}
+  .rows,.sets{columns:1;display:block}
+  .sets section+section{margin-top:28px}
+  .end{display:block;padding:64px 16px 72px}
+  .fine{margin-top:44px}
+}
+
+/* Colour fields end in the rim of a bowl, as on the other pages */
+main{--rim:90px}
+.rules{border-radius:50% 50% 0 0/var(--rim) var(--rim) 0 0;padding-bottom:calc(var(--rim) + 104px)}
+.mix{position:relative;border-radius:50%/var(--rim);margin-top:calc(-1*var(--rim));padding-top:calc(var(--rim) + 40px);padding-bottom:calc(var(--rim) + 40px)}
+.sweet{border-radius:50%/var(--rim);padding-top:calc(var(--rim) + 30px);padding-bottom:calc(var(--rim) + 30px)}
+.end{border-radius:50% 50% 0 0/var(--rim) var(--rim) 0 0;padding-top:calc(var(--rim) + 40px)}
+@media(max-width:899px){main{--rim:46px}}
+.nb a{padding:12px 0;margin:-12px 0}
+@media(max-width:374px){.dishes{grid-template-columns:1fr}.dishes li,.dishes button{min-height:52px}.acts{gap:8px}.acts .bead{padding:2px 14px 0;font-size:19px}}
+
+/* big letters start on the same line as the text under them */
+.wall.l{margin-left:-.04em}.wall.xl{margin-left:-.03em}
+.rules .price,.total .price,.tell .price{margin-left:-.035em}

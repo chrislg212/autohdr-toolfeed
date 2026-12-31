@@ -1,0 +1,246 @@
+/* Home page. The street address stands on the first step until the big name has gone. */
+.first { position: relative }
+.js .first .home, .js .first .street { transition: opacity .2s }
+.first .street { position: absolute; left: var(--edge); bottom: 0; opacity: 0; visibility: hidden }
+.js:not(.past) .first .home { opacity: 0; visibility: hidden }
+.js:not(.past) .first .street { opacity: 1; visibility: visible }
+
+/* Six steps need a smaller drop, so the header goes down no further than it did with five. */
+@media (min-width: 760px) { html:not(.down) { --drop: 9px } }
+
+/* 1. The curtain. The glass stands in the middle of the gap, which is a little left of 64% at the height of the bowl. */
+.arrive { height: 122vh; height: 122svh; --gap: 61.6vw; --foot: 88.5svh;
+  --pw: min(88vw, 1600px, 172svh); --ph: calc(var(--pw) * .5694);
+  --f: min(9vw, 17svh); --y1: 37svh; --y2: calc(var(--y1) + var(--f) * 1.05); --x1: 21vw; --x2: 47vw }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 440px; overflow: hidden }
+.glass { position: absolute; max-width: none; width: var(--pw); height: var(--ph);
+  left: calc(var(--gap) - var(--pw) * .658); top: calc(var(--foot) - var(--ph) * .957);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 90%, transparent);
+  -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 90%, transparent); mask-composite: intersect }
+.velvet img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none }
+.velvet img { object-fit: cover; object-position: 64% 0 }
+.js .velvet { display: none }
+/* A tiny picture of the closed curtain, inside this file, until the real one is ready. home.js takes it away. */
+.js .stage canvas { background: #04231a url(data:image/webp;base64,UklGRmgEAABXRUJQVlA4IFwEAADQNQCdASrgAQ4BPt1orFQxJS2kIDgKeiAbiWdu/qKxv+kdXyg7/5RP/26f7iA3P/n/GJptqR82C+negAJAZRwoKTnSSMJX1tTRIwlfWkTIShT1oJERv5niYEbCAcVMYc+B65UbWxZyeitrz5N6gKO+3jJNrzh1FPDqrHe33d4IBrH4bnEfP/UIgPINZHfWkbkFteqguP6ZdU5I5F6mR8QUQpVsuUxvPHQ+qoz2vYeoUtY/UBzAF8chlNfkGT4G1mM99xY3pKkYHRLKUckJkT5PkbsCAZMyIRtTBc3OWd1X+RFeCdLhrCifKbaStuvHUE3niDUUcCzEcSsI+UsnZS00LvY/aEmhDht9ftOl5KqMLZpKYrsStjC0FSe16R8c+q0CRGu5rXs9WGAKaanFcx7PxwkbWtN4nkoIBLRR86hKGtrnXMUFWD4/od+u5KRZ3G87Xl9wLPhvzAfDq+aRIpWdTztz8gXN5gKITZsZJITA6izs5Rpw0qSb1OAmwvp4jhbRP8wMmCbRUTTqYT43cyfqldcEAFobMWxXE+XI77n7d6dj8B8nFBjZzFZu0sGuBO+CQC3Q45GAAP7d+CYMek5HxhuQ4wB53XodWbC5xFlLI/9/rcqNyvjxKmnaK1QXHz+tzhX88mC6MEaAdrAflMI9GNeyW3iogRCUEG7lGoTDCF4JTDihtLjWpn+QBzOiUOHYm4Od21iZEbHEIgWgKlJz9Kz7V5SwBLvmnsE3bdk2bjQxR7zhefo82NKrFk5bTQj9k+AiTAPaikB6ts9jP+JZ1DFoYJuDbkcSc+aL7WofjClpGWTo0osb50tMYGhP3FAg2798kmn58kqKcdc1vTnJaxkLGLEWv4wiUHg/+0/sMwVJwKawT4OXAptTE0VxGBHzTeRmJYMcNnx7dqiGWKrJJ6baaTA2KdS0veLB4O8Sjo8D0r2EtiGCD/X39b61AJpXIMLtgz5asj+JbpF0JBgM1T4oy9vXO2aSQk1jcINjyb6CxkUl8IDmRTTYQV25G94f7Mf9VGmdD7ugR0UosuNXrR7LEVtI5CLChln4eJyFJNNgeJKEEKTRuLkdn+DHNAGeMnvsOmqHe7lPObC32zWBMBZpXqBvBqnjm4AVGnJ4d61bCWBiuFL5tW1ZrfQZksr9LK+YTx5yY2ENF7cXm8vFoQSdHoxeZo3ezwhkdub42WRNFn5X22pKbzEQt0Z39EWfZ0Zkfbng2IaET2I0Esc6BagUazhF+T/CoBfSwnZw6D7o0rfNTaH/jkD9tzgVMIrB08G1T4d6vv9TIyXz/BN6mA9bd74lXPQE3uQs5yE3YEABAwBOmeLNlZOJyW0LOkd6E2m5pODxb3KKlG9rQxpNQ0Vwsr/h7geUZ4bWvytMRNgsojr+MlatkJEvDVyVQ4S3cQnMbbC31FasbFMO74IClgybRxuNSeIG9+Auc0UDSEYq2dgdc1Y6/hBjEMAtgKDuwbIwvQHyZtQQAAA=) 64% 0 / cover }
+@media (max-aspect-ratio: 4/5) { .js .stage canvas { background-image: url(data:image/webp;base64,UklGRuACAABXRUJQVlA4INQCAAAQKQCdASrwALsBPt1urVSopikkICjpIBuJaW7yn+l1+Qb4tVpJI/1oDc/+f8dZ4HzoAE/mw7TVNrvXr1R693V6HhIIvislY7wRHnxHdbJqu16vRXfGYz7iF6HfnJUQiGvfP37VEL1R64nzjjayFfCjqj1uq+KyU++YzSVP6dYjozKvi+K1lJPqz5Hi2Qkk229qSZ4hYFohOjIKHrEvJUae9NVKs4Eq08WdIoxBMWmEVkXp93clPwKCp2wz1nOnwlYVkiPKXYot16GWWQrL4F1PnxRnNANbiRJZRCLMX1rydJKpMIj3FGTYtmZe+SbwU4NA/n0Ewd+Eo6bMIjxqQsIHhS5ksl2ZjFVWr8ILU6/BT8nsMOBJMR5e+21LUyzNAiVsDLzufzk0MNAmsZt8s4C99JtjsrRWUfbTreyDQ+qB7K1t5dEKovoEl9Mk5L61WOGAAP7illGuh23ifgBivJtuDYD17IbfeDPduK+FntQo9ddQp+UlC6ijxGEC0p5bXe2cHiZlMmh3wTbPXPKtEwIJGJq/UESbrQxAKoODxoHEBtHg3wjikGGEGRD3n94hvyYXE5gIg9BXbBKd1yKc/cMzcrI0XVBDEE+f7hMYEP58+z7wRTAcH4fIwphIuK/258ZLrk++v2nDIIOOtciOnZ5hyvV5dOxCJybkJ5rgz9cfSXTzg7NuUFBVL59HtPVNJWHzAPDGIetNSjudAAdgayW0mMOEGlD7GBoi0iiyEywowwdFj5XUftIVxmKWBMDVDGShpa0814kkPNjAhpnk82EfY0Da/qm5IqXbXtlaRl5DGx98toB3Q+FZi5CE5mFOHDmZ4ghomMFFHUrwpOt4is1o18stKdU69c4ILxdeBKZ1zulXSJCnE9pfbiGJbn5nJ2tdxFFdTYseiKtFgcyh5Cst0ewvKWNDJzSEBiN5iaceYxOTqEkMaKI/ZNZ7a7k1RSGmvsAA); background-position: 50% 0 } }
+/* Keeps the sentence readable once the velvet has left it on top of the photo. */
+.stage { isolation: isolate }
+.glass { z-index: -2 }
+.stage::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(6,17,12,.82) 22%, rgba(6,17,12,.55) 36%, transparent 48%) }
+/* The velvet goes into the dark, so there is no cut edge when the page moves on. */
+.stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 20svh; background: linear-gradient(transparent, var(--night) 92%); pointer-events: none }
+.arrive h1, .say { z-index: 1 }
+.arrive h1 { position: absolute; inset: 0; font-size: var(--f); color: var(--pale); pointer-events: none }
+.arrive h1 > span:not(.vh) { position: absolute; border-bottom: var(--line) solid var(--teal); white-space: nowrap }
+.arrive h1 .t { position: absolute; bottom: .1em }
+.s1 { left: 0; width: var(--x1); top: var(--y1) }
+.s1 .t { left: calc(var(--edge) - .03em) }
+.s2 { left: var(--x1); width: calc(var(--x2) - var(--x1)); top: var(--y2) }
+.s2 .t { left: .18em }
+.s3 { left: var(--x2); right: 0; top: var(--foot) }
+.s1::after, .s2::after { content: ""; position: absolute; left: 100%; top: 0; width: var(--line); background: var(--teal) }
+.s1::after { height: calc(var(--y2) - var(--y1) + var(--line)) }
+.s2::after { height: calc(var(--foot) - var(--y2) + var(--line)) }
+.say { position: absolute; left: var(--edge); top: calc(var(--y2) + 34px); width: min(37vw, 430px); font-size: 20px; line-height: 1.45 }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 24px }
+
+/* 2. Drink names on the stairs. Names stand still; only the line is drawn. */
+.names { position: relative; height: 100vh; height: 100svh; min-height: 620px; max-height: 1000px; --rise: min(15svh, 140px) }
+.names h2 { left: var(--edge) }
+.names ol { position: absolute; inset: 0; top: calc(56px + 10svh) }
+.names li { position: absolute; left: calc(var(--i) * 18.5vw); width: 18.5vw; top: calc(var(--i) * var(--rise) + 76px) }
+.names li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--line); background: var(--teal); transform-origin: 0 0; transform: scaleX(var(--dx, 1)) }
+.names li i { position: absolute; left: 100%; top: 0; width: var(--line); height: calc(var(--rise) + var(--line)); background: var(--teal); transform-origin: 0 0; transform: scaleY(var(--dy, 1)) }
+.names li.all { width: auto; right: 0 }
+.names li.all i { display: none }
+.names li a:not(.btn) { position: absolute; left: 2vw; bottom: 10px; font-size: min(6.6vw, 13svh); line-height: 1; text-decoration: none; white-space: nowrap }
+.names li:first-child a { left: var(--edge) }
+.names b { font: 600 24px/1 var(--font); margin-left: 12px }
+.names li.all .btn { position: absolute; left: 2vw; bottom: 14px }
+@media (hover: hover) and (pointer: fine) { .names li a:not(.btn):hover { color: var(--teal) } }
+.under { position: absolute; left: 0; bottom: -14svh; width: 40vw; height: 84svh; background: url(img/leopard.webp) 100% 60% / auto 150svh no-repeat; transform: scaleX(-1); opacity: .8;
+  -webkit-mask: radial-gradient(ellipse 100% 100% at 100% 60%, #000 30%, transparent 72%), linear-gradient(#000 70%, transparent); -webkit-mask-composite: source-in; mask: radial-gradient(ellipse 100% 100% at 100% 60%, #000 30%, transparent 72%), linear-gradient(#000 70%, transparent); mask-composite: intersect }
+
+.under { clip-path: inset(0 2px) }   /* the mask leaves a hairline on its last pixel when the width is not a whole number */
+
+/* 3. Leaves pushed aside. The three pictures share one canvas. */
+.reach { position: relative; padding-top: 84px; overflow: hidden }
+.part { position: relative; margin-top: 0; width: min(100vw, 1696px); aspect-ratio: 1696/1360; margin: 0 auto;
+  -webkit-mask: linear-gradient(transparent, rgba(0,0,0,.06) 4%, rgba(0,0,0,.3) 10%, #000 24%, #000 74%, transparent); mask: linear-gradient(transparent, rgba(0,0,0,.06) 4%, rgba(0,0,0,.3) 10%, #000 24%, #000 74%, transparent) }
+.part img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none }
+.leaf { position: absolute; inset: 0; will-change: transform; pointer-events: none }
+.says { position: absolute; left: var(--edge); top: 30px; z-index: 1 }
+.reach blockquote { margin: 0; max-width: 19em; font-size: 27px; line-height: 1.35; font-weight: 500 }
+
+@media (min-width: 1697px) {
+  .part { -webkit-mask: linear-gradient(transparent, rgba(0,0,0,.06) 4%, rgba(0,0,0,.3) 10%, #000 24%, #000 74%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(transparent, rgba(0,0,0,.06) 4%, rgba(0,0,0,.3) 10%, #000 24%, #000 74%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect }
+}
+
+/* 4. The room */
+.room { position: relative; margin-top: 60px }
+.bar img { width: 100%; max-width: 2000px; margin: 0 auto; height: auto;
+  -webkit-mask: linear-gradient(transparent, #000 14%, #000 70%, transparent); mask: linear-gradient(transparent, #000 14%, #000 70%, transparent) }
+.flight { position: relative; margin-top: -21vw; display: grid; grid-template-columns: 50vw 1fr; --down: 84px }
+.flight > div { position: relative; font-size: 18px }
+.flight h2 { font-size: min(5.4vw, 88px); padding: 0 0 .13em 0; border-bottom: var(--line) solid var(--teal); white-space: nowrap }
+.flight p { margin-top: 18px; max-width: 34ch; font-size: 19px }
+.flight .a > * { padding-left: var(--edge) }
+.flight .feel { font-size: 23px; line-height: 1.4; font-weight: 500 }
+.flight .a p { max-width: calc(var(--edge) + 34ch + 24px) }
+.flight .b { margin-top: var(--down) }
+.flight p { padding-right: 24px }
+.flight .b > * { padding-left: 2.6vw }
+.flight .a h2 { position: relative }
+.flight .a h2::after { content: ""; position: absolute; left: 100%; top: 100%; width: var(--line); background: var(--teal); height: calc(var(--down) + var(--line) + .068em) } /* .068em: the p and g of the next title hang lower */
+
+/* 5. Visit: the last glass stands on the last step. */
+.visit { position: relative; margin-top: 30px; padding-top: 90px; --mid: 45vw; --floor: 780px; --vh: min(8.4vw, 121px); min-height: 860px }
+.visit h2 { position: relative; z-index: 1; width: var(--mid); height: var(--vh); display: flex; align-items: flex-end; padding: 0 0 .13em calc(var(--edge) - .03em); font-size: min(9vw, 130px); border-bottom: var(--line) solid var(--teal) }
+.down1, .along { position: absolute; z-index: 1; background: var(--teal); left: var(--mid) }
+.down1 { top: calc(90px + var(--vh) - var(--line)); width: var(--line); height: calc(var(--floor) - 90px - var(--vh) + var(--line)) }
+/* The last step passes behind the glass, so the line stops at one side and goes on at the other. */
+.along { top: calc(var(--floor) - var(--line)); height: var(--line); width: calc(72vw - 128px - var(--mid)) }
+.along::after { content: ""; position: absolute; top: 0; height: var(--line); background: var(--teal); left: calc(72vw + 138px - var(--mid)); width: calc(28vw - 138px) }
+.cat { position: absolute; left: calc(72vw - 710px); top: calc(var(--floor) - 683px) }
+.cat img { width: 1250px; height: 833px; max-width: none;
+  -webkit-mask: linear-gradient(90deg, transparent 18%, #000 40%, #000 80%, transparent), linear-gradient(transparent, #000 16%, #000 86%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent 18%, #000 40%, #000 80%, transparent), linear-gradient(transparent, #000 16%, #000 86%, transparent); mask-composite: intersect }
+.how { position: relative; z-index: 1; width: calc(var(--mid) - var(--edge) - 30px); max-width: 520px; margin-left: var(--edge); padding-top: 26px }
+.now { font-size: 26px; font-weight: 600; line-height: 1.3 }
+.how table { border-collapse: collapse; margin: 16px 0 6px; font-size: 19px; color: var(--soft) }
+.how th { text-align: left; font-weight: 400; padding: 5px 34px 5px 0 }
+.how td { padding: 5px 0; white-space: nowrap }
+.how [data-tonight] th, .how [data-tonight] td { color: var(--pale); font-weight: 700 }
+.small { font-size: 17px; color: var(--soft) }
+.small a { color: var(--pale); white-space: nowrap; display: inline-block; padding: 9px 0 }
+.how address { font-style: normal; font-weight: 600; margin-top: 22px; font-size: 19px }
+.how address + p { margin-top: 8px }
+
+@media (min-width: 760px) and (max-width: 1099px) {
+  .cat img { -webkit-mask: linear-gradient(90deg, transparent 35%, #000 48%, #000 80%, transparent), linear-gradient(transparent, #000 16%, #000 86%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent 35%, #000 48%, #000 80%, transparent), linear-gradient(transparent, #000 16%, #000 86%, transparent); mask-composite: intersect }
+  .how th { padding-right: 14px }
+  .names li.all .btn { left: 12px; padding: 0 20px }
+}
+
+/* 6. Questions. The line under the pressed question goes down one step and carries its answer.
+   Phones, and any page without scripts: the answer opens under its question. */
+.faq { position: relative; padding: 110px var(--edge) 0; scroll-margin-top: -40px }
+.faq-title { font-size: min(8vw, 84px); font-weight: 600; letter-spacing: -.01em; margin-left: -.05em }
+.faq ul { margin-top: 26px }
+.faq summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; font-size: 20px; line-height: 1.25; font-weight: 600; list-style: none; cursor: pointer }
+.faq summary::-webkit-details-marker { display: none }
+/* a small piece of the stairs says there is something below */
+.faq summary::after { content: ""; flex: none; width: 26px; height: 12px; background:
+  linear-gradient(var(--teal), var(--teal)) 0 0 / 14px 2px no-repeat, linear-gradient(var(--teal), var(--teal)) 12px 0 / 2px 12px no-repeat, linear-gradient(var(--teal), var(--teal)) 12px 100% / 14px 2px no-repeat }
+.faq summary:active { color: var(--teal) }
+.answer { position: relative; max-width: 620px; padding: 26px 0 24px; font-size: 18px; line-height: 1.5 }
+.answer p + p { margin-top: 8px }
+.answer::before, .answer::after { content: ""; position: absolute; height: 14px }
+.answer::before { top: 0; left: calc(-1 * var(--edge)); width: calc(var(--edge) + 88px); border: solid var(--teal); border-width: var(--line) var(--line) 0 0 }
+.answer::after { top: 12px; left: 86px; width: 100vw; border-top: var(--line) solid var(--teal) }
+details[open] > summary::after { visibility: hidden }
+
+/* Laptop: the list never moves; the answer stands beside it, one step down. */
+@media (min-width: 760px) {
+  .js .faq { --mid: calc(50vw - var(--edge)); padding-bottom: 70px }
+  .js .faq li { position: relative }
+  .js .faq summary { display: inline-flex; min-height: 50px; padding-right: 20px; font-size: 22px; color: var(--soft); white-space: nowrap }
+  .js .faq summary { scroll-margin-bottom: 72px }   /* keyboard: the answer one step down comes into view too */
+  .js .faq summary::after { display: none }
+  .js .faq details[open] > summary { color: var(--pale) }
+  .js .faq details[open]::before { content: ""; position: absolute; left: calc(-1 * var(--edge)); top: 46px; width: calc(var(--edge) + var(--mid)); height: var(--line); background: var(--teal); transform-origin: 0 0; animation: along .2s var(--out) }
+  .js .faq .answer { position: absolute; left: var(--mid); bottom: -62px; width: calc(100vw - var(--edge) - var(--mid)); max-width: none; padding: 0 var(--edge) 16px 2.6vw; border-bottom: var(--line) solid var(--teal); font-size: 22px; line-height: 1.42 }
+  .js .faq .answer p { max-width: 25em }
+  .js .faq .answer p + p { font-size: 18px; margin-top: 6px }
+  .js .faq .answer::before { top: auto; bottom: calc(-1 * var(--line)); left: 0; width: var(--line); height: 68px; border: 0; background: var(--teal) }
+  .js .faq .answer::after { display: none }
+}
+@media (min-width: 760px) and (max-width: 1099px) { .js .faq summary { font-size: 19px } .js .faq .answer { font-size: 18px } .js .faq .answer p + p { font-size: 17px } }
+@keyframes along { from { transform: scaleX(.4) } }
+@media (hover: hover) and (pointer: fine) { .faq summary:hover, .js .faq details[open] > summary:hover { color: var(--teal) } }
+
+/* Short windows, such as a phone lying on its side */
+@media (min-width: 760px) and (max-height: 520px) {
+  html:not(.down) { --drop: 4px }
+  .stair::before { height: 78px }
+  .arrive { --y1: 38svh; --f: min(9vw, 15svh) }
+  .say { top: calc(var(--y2) + 14px); width: 38vw; font-size: 17px }
+  .say .do { margin-top: 10px }
+  .js .faq { padding-top: 60px; scroll-margin-top: -36px }
+  .js .faq .faq-title { font-size: 46px }
+  .js .faq ul { margin-top: 8px }
+  .js .faq summary { min-height: 44px }
+  .js .faq details[open]::before { top: 40px }
+}
+
+/* Upright windows: the name stands above the glass, in the same order down the stairs. */
+@media (max-aspect-ratio: 4/5) {
+  .arrive { height: 116vh; height: 116svh; --gap: 50vw; --f: min(20vw, 13svh); --y1: calc(74px + var(--f) * .9); --y2: calc(var(--y1) + var(--f) * 1.02); --x1: 9vw; --x2: 25vw;
+    --foot: calc(100svh - 158px); --ph: min(calc((var(--foot) - var(--y2) - 8px) / .69), 112vw); --pw: calc(var(--ph) / .5694) }
+  .velvet img { object-position: 50% 0 }
+  .s2 .t { left: .1em }
+  .say { top: calc(var(--foot) + 14px); left: var(--edge); right: var(--edge); width: auto; font-size: 18px; line-height: 1.4 }
+  .stage::after { height: 26svh }
+  .stage::before { background: linear-gradient(rgba(6,17,12,.5) 30%, transparent 42%) }
+}
+@media (max-aspect-ratio: 4/5) and (min-width: 760px) { .arrive { --foot: calc(100svh - 210px); --y1: calc(118px + var(--f) * .9) } .say { font-size: 20px } }
+
+@media (max-width: 759px) {
+  .arrive .do { display: none }
+
+  .names { --rise: 92px; height: 630px; min-height: 0; margin-top: -24px }
+  .names ol { top: 10px }
+  .names li { left: calc(var(--i) * 8.6vw); width: 8.6vw }
+  .names li a:not(.btn) { left: 12px; font-size: min(12vw, 58px); bottom: 9px }
+  .names li:first-child a:not(.btn) { left: calc(var(--edge) - .03em) }
+  .names li a:not(.btn) { padding-top: 10px }
+  .names b { font-size: 21px; margin-left: 6px }
+  .names li.all .btn { left: 14px }
+  /* on a phone the plants under the stairs come from the picture that is already loaded */
+  .under { width: 88vw; height: 380px; bottom: -30px; transform: none; opacity: .9; background: url(img/martini.webp) 0 100% / auto 560px no-repeat;
+    -webkit-mask: linear-gradient(90deg, #000 45%, transparent), linear-gradient(transparent, #000 40%, #000 75%, transparent); mask: linear-gradient(90deg, #000 45%, transparent), linear-gradient(transparent, #000 40%, #000 75%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect }
+
+  .reach { padding-top: 0; margin-top: 40px }
+  .says { position: relative; left: auto; top: auto; padding: 0 var(--edge) }
+  .reach blockquote { font-size: 25px }
+  .part { width: 100vw; aspect-ratio: 780/975; margin-top: -10px }
+  /* the whole right leaf, laid where the phone crop (236 to 1324 of 1696) has only its edge */
+  .leaf.r img { width: 155.88%; left: -21.69%; right: auto; object-fit: fill }
+
+  .room { margin-top: 0 }
+  .bar img { height: 125vw; object-fit: cover; object-position: 50% 30% }
+  .flight { display: block; margin-top: -24vw }
+  .flight h2 { font-size: min(12.6vw, 72px); font-size: min(11.4vw, 72px) }
+  .flight .a h2::after { display: none }
+  .flight .b { margin-top: 44px }
+  .flight .b > * { padding-left: var(--edge) }
+  .flight p, .flight .a p { max-width: none; padding-right: var(--edge); font-size: 18px }
+  .flight .a .feel { font-size: 21px }
+
+  .visit { margin-top: 30px; padding-top: 50px; min-height: 0; --vh: 20vw }
+  .visit h2 { width: 100%; font-size: 22vw }
+  .down1, .along { display: none }
+  .how { width: auto; margin: 0; padding: 22px var(--edge) 0; max-width: 560px }
+  .now { font-size: 24px }
+  .how table { font-size: 18px; width: 100% }
+  .how th { padding-right: 10px }
+  .cat { position: static }
+  .how .do .btn { display: none }
+  .visit { display: flex; flex-direction: column }
+  .cat { order: 3; margin-top: 10px; position: relative; left: 0; top: 0 }
+  .cat::after { content: ""; position: absolute; left: 0; right: 0; bottom: 17.4%; height: var(--line); background: linear-gradient(90deg, var(--teal) 27%, transparent 27%, transparent 75%, var(--teal) 75%) }
+  .how address br { display: none }
+  .cat img { width: 100%; height: 118vw; object-fit: cover; object-position: 50% 80%; -webkit-mask: linear-gradient(transparent, #000 22%, #000 90%, transparent); mask: linear-gradient(transparent, #000 22%, #000 90%, transparent) }
+  .foot { padding-top: 34px }
+}
+@media (prefers-reduced-motion: reduce) { .arrive { height: 100vh; height: 100svh } }
+@media (max-width: 759px) {
+  .faq { padding-top: 40px }
+  .faq-title { font-size: 44px }
+  .faq ul { margin-top: 14px }
+  .thumb a + a { margin-top: 5px; height: 49px }
+  .thumb a + a + a { margin-top: 10px; height: 44px }
+  .thumb a + a::before { height: calc(5px + var(--line)) }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050c0e">
+<title>Christopher Gamboa, UI/UX designer</title>
+<meta name="description" content="Christopher Gamboa, a UI/UX designer in New York. Seven restaurant websites you can open and use.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1719'/%3E%3Cpath d='M22 11.2a7.5 7.5 0 1 0 0 9.6' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="css/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="film/poster.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="opening" data-at="home">
+<div class="room" aria-hidden="true"></div>
+
+<nav class="rail" id="rail" aria-label="Websites">
+  <i class="light" aria-hidden="true"></i>
+  <ul>
+    <li><a class="me" href="#/" data-to="home" style="--i:0"><b aria-hidden="true">CG</b><span>Christopher Gamboa<small>UI/UX designer</small></span></a></li>
+      <li><a href="#/ball-factory" data-to="ball-factory" style="--i:2"><img src="img/ball-factory-i.webp" alt="" width="160" height="160"><span>Brooklyn Ball Factory</span></a></li>
+      <li><a href="#/el-prieto" data-to="el-prieto" style="--i:3"><img src="img/el-prieto-i.webp" alt="" width="160" height="160"><span>Taqueria by El Prieto</span></a></li>
+      <li><a href="#/mei-lai-wah" data-to="mei-lai-wah" style="--i:4"><img src="img/mei-lai-wah-i.webp" alt="" width="160" height="160"><span>Mei Lai Wah</span></a></li>
+      <li><a href="#/green-bo" data-to="green-bo" style="--i:5"><img src="img/green-bo-i.webp" alt="" width="160" height="160"><span>Deluxe Green Bo</span></a></li>
+      <li><a href="#/undercote" data-to="undercote" style="--i:6"><img src="img/undercote-i.webp" alt="" width="160" height="160"><span>Undercote</span></a></li>
+      <li><a href="#/izakaya" data-to="izakaya" style="--i:7"><img src="img/izakaya-i.webp" alt="" width="160" height="160"><span>East Izakaya</span></a></li>
+      <li><a href="#/sylvias" data-to="sylvias" style="--i:8"><img src="img/sylvias-i.webp" alt="" width="160" height="160"><span>Sylvia’s</span></a></li>
+    <li class="last"><a href="#/contact" data-to="contact" style="--i:9"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17zM4 7l8 6.2L20 7"/></svg></b><span>Contact and resume</span></a></li>
+  </ul>
+</nav>
+
+<main>
+  <h1 class="name"><span>Christopher</span> <span>Gamboa</span><small>UI/UX designer</small></h1>
+  <section class="home" aria-label="The film">
+    <canvas class="glow" id="glow" width="8" height="5" aria-hidden="true"></canvas><div class="film"><video id="film" muted playsinline preload="none" tabindex="-1" aria-label="A short film: Christopher Gamboa, UI/UX designer, and seven restaurant websites he designed"></video><canvas class="hold on" id="hold" width="1280" height="720" aria-hidden="true"></canvas></div>
+  </section>
+  <div class="stage" id="stage"></div>
+</main>
+
+<footer class="strip">
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="rail"><i aria-hidden="true"></i><span class="sr">All websites</span></button>
+  <button class="play" id="play" aria-label="Pause the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5v14"/><path class="b" d="M16 5v14"/><path class="p" d="M8 5.2v13.6L19 12z"/><path class="r" d="M18.5 9A7.5 7.5 0 1 0 19.4 13M19 4v5h-5"/></svg></button>
+  <button class="sound" id="sound" hidden><i class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="roll" id="soundText"></span></button>
+  <p class="what roll" id="what"></p>
+  <a class="open" id="open" href="#/ball-factory"><span class="plate"></span><span class="roll" id="openText"></span><svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+</footer>
+
+<div class="contact" id="contact" role="dialog" aria-modal="true" aria-labelledby="ct" inert>
+  <button class="close" id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="say">
+    <h2 id="ct"><span class="l">Every place has</span> <span class="l">one true thing.</span> <span class="l">I design from that.</span></h2>
+    <ul>
+      <li class="l"><a href="mailto:crg9974@stern.nyu.edu">crg9974@stern.nyu.edu</a></li>
+      <li class="l"><a href="https://www.linkedin.com/in/christopher-gamboanyc" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li class="l"><a href="Christopher-Gamboa-UIUX-Resume.pdf" target="_blank">Resume</a></li>
+    </ul>
+    <div class="small l"><p>I’m Christopher, a UI/UX designer in New York. I am looking for UI/UX design work.</p><p>Sample designs. Not commissioned by the restaurants.</p><p class="credit">Music: “Limit 70” Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), Licensed under Creative Commons: By Attribution 4.0 License, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">http://creativecommons.org/licenses/by/4.0/</a>, Edited for length.</p></div>
+  </div>
+</div>
+<p class="sr" id="live" role="status"></p>
+<noscript><style>body>*:not(.plain){display:none!important}.plain{padding:8vw;font-size:20px;line-height:2}</style><div class="plain"><img src="film/poster.jpg" alt="Christopher Gamboa, UI/UX designer" style="width:100%"><ul><li><a href="sites/ball-factory/index.html">Brooklyn Ball Factory</a></li><li><a href="sites/el-prieto/index.html">Taqueria by El Prieto</a></li><li><a href="sites/mei-lai-wah/index.html">Mei Lai Wah</a></li><li><a href="sites/green-bo/index.html">Deluxe Green Bo</a></li><li><a href="sites/undercote/index.html">Undercote</a></li><li><a href="sites/izakaya/index.html">East Izakaya</a></li><li><a href="sites/sylvias/index.html">Sylvia’s</a></li></ul><p><a href="mailto:crg9974@stern.nyu.edu">crg9974@stern.nyu.edu</a>, <a href="https://www.linkedin.com/in/christopher-gamboanyc">LinkedIn</a>, <a href="Christopher-Gamboa-UIUX-Resume.pdf">Resume</a></p><p>Sample designs. Not commissioned by the restaurants.</p></div></noscript>
+<script src="js/film-times.js"></script>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

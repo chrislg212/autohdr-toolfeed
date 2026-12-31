@@ -1,0 +1,65 @@
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{
+  --yellow:#fbe81c;--blue:#1c4193;--red:#cf2a2c;--black:#17161a;--white:#fff;--ink:#1b1c24;--soft:#565b6b;--line:#d5d8e2;
+  --font:Archivo,"Arial Black",Arial,sans-serif;
+  --w:min(1400px,100vw - 80px);--bar:72px;--gap:24px;--ease:cubic-bezier(.23,1,.32,1)
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:var(--bar)}
+body{font:400 17px/1.45 var(--font);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+ul{list-style:none;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-underline-offset:3px}
+.wrap{width:var(--w);margin-inline:auto}
+[hidden]{display:none!important}
+.say,.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:fixed;z-index:20;left:12px;top:12px;width:auto;height:auto;clip-path:none;background:var(--white);color:var(--blue);padding:12px 18px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;box-shadow:0 0 0 3px var(--white)}
+
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:2px solid currentColor;font-weight:700;text-decoration:none;white-space:nowrap;color:var(--blue);transition:background-color .15s,color .15s}
+.b:active{transform:scale(.98)}
+
+/* header, the same on every page */
+.bar{position:sticky;top:0;z-index:10;height:var(--bar);background:var(--black);color:var(--white);display:flex;align-items:center;gap:26px;padding-inline:calc((100vw - var(--w))/2)}
+.bar .home{display:block;height:58px}.logo{width:auto;height:58px}
+.bar nav{display:flex;align-items:center;gap:26px}
+.bar nav a:not(.b){font-weight:700;text-decoration:none;padding:12px 2px;border-bottom:3px solid transparent;white-space:nowrap}
+.bar nav a:not(.b):hover{border-color:#8b8a92}.bar nav a[aria-current]{border-color:var(--yellow)}
+.bar .open{margin-left:auto;white-space:nowrap;font-size:16px}
+.bar .do{display:flex;gap:10px}
+.bar .b{color:var(--white);min-height:44px;padding-inline:16px;border-color:#8b8a92}
+.bar .go,.b.go{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.bar :focus-visible{outline-color:var(--yellow);box-shadow:none}
+
+/* words */
+h1,h2,h3{line-height:1.02;letter-spacing:-.015em;font-weight:850;color:var(--blue);text-wrap:balance}
+h2{font-size:clamp(36px,4.2vw,64px)}
+.line{font-weight:700;font-size:clamp(24px,2.3vw,34px);line-height:1.14;text-wrap:balance}
+.price{font-weight:850}
+.sec{padding-block:clamp(56px,6vw,96px)}
+
+/* foot, the same on every page */
+.foot{background:var(--black);color:var(--white);padding-block:44px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px 56px;align-items:flex-start}
+.foot b{display:block;margin-bottom:4px}.foot a{display:inline-block;padding-block:4px}
+.foot :focus-visible{outline-color:var(--yellow);box-shadow:none}
+
+@media(max-width:1060px){.bar .open{display:none}.bar .do{margin-left:auto}}
+@media(max-width:760px){
+  :root{--w:calc(100vw - 36px);--bar:108px;--gap:16px}
+  .bar{flex-wrap:wrap;gap:0 12px;align-content:center}
+  .bar .home,.logo{height:46px}.bar nav{order:3;width:100%;justify-content:space-between}
+  .bar nav a:not(.b){padding:9px 2px}.bar .b{min-height:44px;padding-inline:12px;font-size:16px}
+}
+@media(max-width:359px){.bar{gap:0 8px}.bar .home,.logo{height:38px}.bar .do{gap:6px}.bar .b{padding-inline:9px;font-size:15px}}
+/* phone: the header slides away going down the page and returns going up */
+@media(max-width:760px){
+  .bar{transition:transform .2s var(--ease)}
+  .bar-off .bar{transform:translateY(-100%)}
+  html.bar-off .mn-nav{top:0}
+  html.bar-off .pl-cloth,html.bar-off .mn-plate .pl-cloth{top:var(--nav,0px)}
+  html.bar-off .pl-tabs{top:calc(var(--nav,0px) + var(--cloth))}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.bar{transition:none}}
+@media(max-width:760px){html{scroll-padding-top:0}}

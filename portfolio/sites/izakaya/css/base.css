@@ -1,0 +1,41 @@
+@font-face{font-family:Antonio;src:url(../fonts/antonio.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --bg:#1b1a18;--deep:#121110;--cream:#f6ecd9;--soft:#b9ae9c;--amber:#f0bd62;
+  --thin:Antonio,"Arial Narrow",sans-serif;--text:Figtree,system-ui,sans-serif;
+  --gut:clamp(20px,5vw,80px);--ease:cubic-bezier(.22,1,.36,1);
+  --smile:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22191 312 722 218%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23f0bd62%22 d=%22M635 529C659 529 672 527 689 525C706 523 722 520 737 516C752 513 764 509 776 503C788 498 800 492 812 484C824 476 839 465 850 454C861 444 869 435 879 421C890 407 907 381 912 370C917 359 912 357 911 354C910 351 912 352 905 350C898 348 883 344 872 342C861 340 861 335 839 340C817 344 777 363 741 371C705 380 660 385 625 389C590 393 568 397 534 395C500 393 477 391 424 377C371 363 253 322 216 312C179 301 207 312 204 313C201 314 199 315 197 319C195 323 193 332 192 339C191 346 190 354 191 360C192 366 193 372 196 378C198 384 197 386 206 395C215 404 231 420 249 432C267 445 294 460 316 471C338 482 360 491 384 498C408 506 434 512 460 517C486 522 514 525 543 527C572 529 611 529 635 529Z%22/%3E%3C/svg%3E");--bar:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22275 638 621 278%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23000%22 d=%22M705 915C729 914 738 913 752 909C766 906 780 900 792 894C804 888 815 880 824 870C833 861 840 853 848 837C856 821 864 789 871 772C878 755 887 744 891 735C895 726 896 725 895 719C894 713 895 709 886 699C877 689 852 668 841 660C830 652 828 653 822 652C816 650 816 647 802 651C788 654 755 668 739 672C723 677 769 680 705 677C641 675 418 664 356 658C294 652 338 647 330 644C322 640 316 639 311 638C306 638 301 639 297 641C293 643 289 646 286 651C283 656 281 662 279 671C277 680 274 687 275 702C275 717 278 743 281 759C284 775 288 783 294 798C300 813 311 834 317 847C323 860 327 869 332 876C337 882 341 885 346 888C351 891 347 892 361 894C375 896 390 898 431 901C472 904 563 912 609 914C655 916 681 916 705 915Z%22/%3E%3C/svg%3E")
+}
+@view-transition{navigation:auto}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+img,svg{display:block;max-width:100%}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit}ul,ol{list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.28em}button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0}button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--amber);outline-offset:6px;border-radius:2px}
+.thin{font-family:var(--thin);font-weight:200;text-transform:uppercase;letter-spacing:.14em;line-height:1.12}
+.thin b,.thin strong{font-weight:700;letter-spacing:.04em}
+.quiet{color:var(--soft);font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;background:var(--amber);color:var(--deep);padding:10px 16px;z-index:99}.skip:focus{top:12px}
+/* The two strokes inside the cup: one marks the current choice, one is the button */
+.smile{position:relative}.smile::after{content:"";position:absolute;left:50%;bottom:-.1em;width:min(100%,3.2em);height:.42em;transform:translateX(-50%);background:var(--smile) center/100% 100% no-repeat}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:8px 44px 8px 40px;font:600 19px/1 var(--thin);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--deep);white-space:nowrap;transition:transform .25s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--amber);-webkit-mask:var(--bar) center/100% 100% no-repeat;mask:var(--bar) center/100% 100% no-repeat;transition:transform .5s var(--ease),background-color .25s}
+.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover::before{transform:scale(1.05,1.1) rotate(-1deg);background:#ffd488}}
+.link{font:300 19px/1.2 var(--thin);letter-spacing:.12em;text-transform:uppercase;display:inline-block;padding:12px 0}
+/* Header: no bar. The cup in the middle, two words either side */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;align-items:start;justify-items:center;max-width:920px;margin-inline:auto;padding:20px 12px 0;pointer-events:none}
+.top::before{content:"";position:fixed;inset:0 0 auto;height:132px;z-index:-1;background:linear-gradient(var(--bg) 62%,transparent);pointer-events:none}
+.top a{pointer-events:auto;text-decoration:none;font:400 19px/1 var(--thin);letter-spacing:.14em;text-transform:uppercase;padding:16px 10px 14px}
+.top a[aria-current]{font-weight:600}.top a[aria-current]:not(.cup)::after{bottom:-1px;height:9px;width:44px;background:var(--cream);-webkit-mask:var(--smile) center/100% 100% no-repeat;mask:var(--smile) center/100% 100% no-repeat}
+.top .cup{padding:0 22px;display:grid;justify-items:center;gap:5px}.top .cup img{width:44px;height:46px}.top .cup span{font:400 12.5px/1 var(--text);letter-spacing:0;text-transform:none;color:var(--soft)}
+@media(hover:hover){.top a:not(.cup):hover{color:var(--amber)}}
+.foot{padding:90px var(--gut) 40px;text-align:center;font-size:15.5px;color:var(--soft)}.foot p{max-width:70ch;margin:0 auto}.foot p+p{margin-top:14px}.foot a{white-space:nowrap;padding:8px 0;display:inline-block;margin:0 9px}.foot .fine{font-size:14px}
+@media(max-width:700px){
+  .top{padding:12px 4px 0;grid-template-columns:1fr 1fr auto 1fr 1fr}.top a{font-size:16px;letter-spacing:.06em;padding:15px 5px 15px}.top .cup{padding:0 8px}.top .cup img{width:38px;height:40px}
+  .top::before{height:104px}
+  .btn{min-height:62px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}@view-transition{navigation:none}}
+[data-meet]>*{display:inline-block}
