@@ -55,7 +55,7 @@ nav { position: absolute; z-index: 2; left: var(--side); top: var(--head); botto
 .stage[data-is=desktop] { --pw: 58; --ph: 32.6; --w: calc(var(--pw) * var(--u)); --h: calc(var(--ph) * var(--u)); --mx: 49%; --round: 14px; }
 .stage[data-is=phone] { --pw: 18.4; --ph: 39.8; --w: calc(var(--pw) * var(--u)); --h: calc(var(--ph) * var(--u)); --mx: 49%; --round: calc(2.6 * var(--u)); --turn: -13deg; }
 .stage[data-is=how] { --pw: 46; --ph: 28.75; --w: calc(var(--pw) * var(--u)); --h: calc(var(--ph) * var(--u)); --mx: 48%; }
-.stage[data-is=resume] { --pw: 28.4; --ph: 40; --w: calc(var(--pw) * var(--u)); --h: calc(var(--ph) * var(--u)); --mx: 49%; --round: 6px; --turn: 9deg; }
+.stage[data-is=resume] { --pw: 30.9; --ph: 40; --w: calc(var(--pw) * var(--u)); --h: calc(var(--ph) * var(--u)); --mx: 49%; --round: 6px; --turn: 9deg; }
 .stage[data-is=portfolio] { --pw: 58; --ph: 36.25; --w: calc(var(--pw) * var(--u)); --h: calc(var(--ph) * var(--u)); --mx: 49%; }
 .pane { position: absolute; left: var(--mx); top: max(var(--my, 48%), var(--h) / 2); width: var(--w); height: var(--h); width: round(var(--w), 2px); height: round(var(--h), 2px); transform: translate(-50%, -50%) rotateY(var(--turn)); transform-style: preserve-3d; transition: left .7s var(--spring), top .7s var(--spring), width .7s var(--spring), height .7s var(--spring), transform .7s var(--spring), --x .55s var(--out); cursor: pointer; }
 .clip { position: absolute; inset: 0; overflow: hidden; border-radius: var(--round); background: #0a1113; transition: border-radius .5s var(--move), opacity .22s; box-shadow: 0 0 0 1px #ffffff2b, 0 40px 90px -30px #000; }
@@ -66,8 +66,6 @@ nav { position: absolute; z-index: 2; left: var(--side); top: var(--head); botto
 .face > b::after { content: ""; position: absolute; inset: 24px 22px 24px 28px; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .face .line { bottom: 43%; background: linear-gradient(#fff 82%, transparent); }
 .tag { display: none; }
-.paper { background: #eff3f4; color: #0b1517; padding: 9% 10%; font: 500 calc(2.6 * var(--u))/1.05 Geist, sans-serif; letter-spacing: -.045em; }
-.paper::after { content: ""; position: absolute; inset: 30% 10% 12%; background: linear-gradient(#eff3f4, #eff3f4) 0 33% / 100% 7% no-repeat, linear-gradient(#eff3f4, #eff3f4) 0 70% / 100% 7% no-repeat, linear-gradient(90deg, transparent 82%, #eff3f4 0), repeating-linear-gradient(#c5d0d3 0 calc(.55 * var(--u)), transparent 0 calc(1.7 * var(--u))); }
 /* How I designed it: the same page, lifted apart. */
 .apart { position: absolute; inset: 0; transform-style: preserve-3d; opacity: 0; transition: opacity .2s .12s, transform .75s var(--move); pointer-events: none; }
 .apart i { position: absolute; inset: 0; border-radius: 16px; background: url(img/site-s.webp) 0 0 / 100% 100%; clip-path: var(--cut); transition: transform .75s var(--spring); }
@@ -95,13 +93,12 @@ nav { position: absolute; z-index: 2; left: var(--side); top: var(--head); botto
   .stage[data-is=desktop] { --w: var(--full); --h: calc(var(--full) * .5625); }
   .stage[data-is=phone] { --h: var(--room); --w: calc(var(--room) * .47); --round: 24px; }
   .stage[data-is=how] { --w: min(var(--full), var(--room) * 1.3); --h: calc(min(var(--full), var(--room) * 1.3) * .625); }
-  .stage[data-is=resume] { --h: var(--room); --w: calc(var(--room) * .72); }
+  .stage[data-is=resume] { --h: var(--room); --w: calc(var(--room) * .773); }
   .stage[data-is=portfolio] { --w: var(--full); --h: min(var(--room), var(--full) * .62); }
   .pane { top: 50%; }
   .face .line { bottom: 0; background: #fff; }
   .face img.photo { object-position: 60% 60%; }
   .tag { display: block; position: absolute; bottom: 12px; padding: 5px 12px; border-radius: 20px; background: #0a1012d9; font-size: 13px; } .tag.l { left: 12px; } .tag.r { right: 12px; }
-  .paper { font-size: calc(var(--room) * .062); } .paper::after { background: linear-gradient(90deg, transparent 82%, #eff3f4 0), repeating-linear-gradient(#c5d0d3 0 5px, transparent 0 15px); }
   nav { display: block; } .go-main { width: 100%; min-height: 62px; font-size: 19px; }
   .rest { width: 100%; margin: 8px 0 0; } .rest a { min-height: 46px; font-size: 18px; padding: 0 18px; } .glass { height: 46px; }
   .me { max-width: none; margin-top: 6px; padding: 0 18px; }
