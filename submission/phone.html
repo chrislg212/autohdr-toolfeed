@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>Phone version: Christopher Gamboa’s submission for AutoHDR</title>
+<script>
+// Already on a phone, or a window as narrow as one: the website itself is the phone version.
+if (matchMedia('(width < 700px), (height < 500px) and (pointer: coarse)').matches) location.replace('../');
+</script>
+<link rel="stylesheet" href="base.css">
+<style>
+body { height: 100svh; overflow: hidden; background: radial-gradient(52vw 60svh at 50% 92%, #1f4249 0, #0b1719 52%, transparent 100%) #000; }
+.about { position: absolute; left: clamp(24px, 4.4vw, 84px); top: 50%; translate: 0 -50%; width: calc(50vw - 240px - clamp(24px, 4.4vw, 84px)); }
+.about h1 { position: static; width: auto; font-size: clamp(26px, 3.4vw, 60px); line-height: 1.05; letter-spacing: -.05em; }
+.about p { margin-top: 14px; max-width: 24ch; font-size: clamp(16px, 1.15vw, 21px); line-height: 1.4; color: var(--soft); }
+/* 393 wide is an iPhone 15 or 16. The height follows the window; below 700 the whole phone is scaled instead. */
+.phone { position: absolute; left: 50%; top: 50%; width: 413px; height: calc(var(--tall, 700px) + 56px); margin: calc((var(--tall, 700px) + 56px) / -2) 0 0 -206.5px; padding: 44px 10px 12px; border-radius: 58px; background: #000; box-shadow: 0 0 0 1.5px #ffffff45, inset 0 0 0 4px #11191b, 0 40px 90px -30px #000; scale: var(--fit, 1); animation: arrive .7s var(--out) backwards; }
+.phone::before { content: ""; position: absolute; left: 50%; top: 14px; width: 96px; height: 22px; margin-left: -48px; border-radius: 20px; background: #182124; }
+.phone iframe { display: block; width: 393px; height: 100%; border: 0; border-radius: 12px 12px 46px 46px; background: #0a1113 url(img/site-m.webp) 50% 0 / cover; color-scheme: dark; }
+.phone:has(iframe:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 5px; }
+@keyframes arrive { from { opacity: 0; transform: perspective(1500px) translateY(30px) rotateY(-13deg) scale(.94); } }
+@media (width < 900px) { .about { display: none; } }
+</style>
+</head>
+<body>
+<a class="shut" href="./" aria-label="Close the phone version"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></a>
+<main>
+  <div class="about"><h1>The phone version</h1><p>Scroll and click it as you would on an iPhone.</p></div>
+  <div class="phone"><iframe src="../" title="The website on a phone"></iframe></div>
+</main>
+<script>
+const phone = document.querySelector('.phone'), frame = phone.firstElementChild, shut = document.querySelector('.shut');
+function fit() {
+  const room = innerHeight - 40, tall = Math.min(800, Math.max(700, room - 56));
+  phone.style.setProperty('--tall', tall + 'px'); phone.style.setProperty('--fit', Math.min(1, room / (tall + 56)));
+}
+fit(); addEventListener('resize', fit);
+
+// Close goes back to the page it came from, past every page opened inside the phone. Without that, the link's own address.
+shut.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const nav = window.navigation, before = nav?.entries?.()[nav.currentEntry.index - 1];
+  if (before && new URL(before.url).pathname.replace(/index\.html$/, '') === new URL('./', location).pathname) { e.preventDefault(); nav.traverseTo(before.key); }
+});
+const escape = e => {
+  if (e.key !== 'Escape') return;
+  // Something is open inside the phone: Escape belongs to that.
+  try { if ([...frame.contentDocument.querySelectorAll('dialog[open], [role=dialog], [role=menu], [role=listbox], [aria-expanded=true]')].some(n => !n.closest('[inert]') && n.checkVisibility({ visibilityProperty: true, opacityProperty: true }))) return; } catch { }
+  shut.click();
+};
+addEventListener('keydown', escape);
+function ready() {
+  try {
+    frame.contentWindow.addEventListener('keydown', escape, true);
+    const s = frame.contentDocument.createElement('style'); s.textContent = '* { scrollbar-width: none !important; }'; frame.contentDocument.head.append(s); // a phone shows no scroll bar
+  } catch { }
+  frame.focus({ preventScroll: true });
+}
+frame.addEventListener('load', ready);
+if (frame.contentDocument?.readyState === 'complete' && frame.contentWindow.location.href !== 'about:blank') ready();
+</script>
+</body>
+</html>

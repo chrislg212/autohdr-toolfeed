@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1719'/%3E%3Cpath d='M16 7h9v18h-9z' fill='%23aebbbe'/%3E%3Cpath d='M7 7h9v18H7z' fill='%23fff'/%3E%3Cpath d='M16 4v24' stroke='%2330d4f1' stroke-width='2.5'/%3E%3C/svg%3E">
 <script>
 // Before the first paint: hold the page for its opening, or cover it with the picture we are coming back from.
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.documentElement,h=history.state?.hub;if(h){c.classList.add('back');c.style.setProperty('--back',`url(img/${h==='portfolio'?'port':'site'}-${innerWidth<700?'m':'d'}.webp)`)}else c.classList.add('opening');setTimeout(()=>c.classList.remove('opening'),2500)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.documentElement,h=history.state?.hub;if(h==='mobile');else if(h){c.classList.add('back');c.style.setProperty('--back',`url(img/${h==='portfolio'?'port':'site'}-${innerWidth<700?'m':'d'}.webp)`)}else c.classList.add('opening');setTimeout(()=>c.classList.remove('opening'),2500)}
 </script>
 <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
@@ -42,6 +42,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.doc
   <nav aria-label="Everything I made">
     <a class="go-main" data-go="website" href="../">Open the website <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14L14 4M6 4h8v8"/></svg></a>
     <ul class="rest">
+      <li data-item hidden><a data-go="mobile" href="phone.html">Open the phone version</a></li>
       <li data-item hidden><a data-go="desktop">Website walkthrough</a></li>
       <li data-item hidden><a data-go="phone">Phone walkthrough</a></li>
       <li data-item><a data-go="how" href="#panel-how">How I designed it</a></li>

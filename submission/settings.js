@@ -1,6 +1,8 @@
 // One line per place. Empty ('') means it does not exist yet, and the page leaves it out.
 window.LINKS = {
   website: '../', // the website is one folder up
+  // The website in an iPhone-sized frame. Left out on a phone, where the website already is the phone version.
+  mobile: matchMedia('(width < 700px), (height < 500px) and (pointer: coarse)').matches ? '' : 'phone.html',
   desktop: '', // the website walkthrough, for example 'walkthrough.mp4'
   phone: '', // the phone walkthrough, for example 'phone.mp4'
   how: '#how', // the panel on this page

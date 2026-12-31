@@ -4,7 +4,7 @@
   const places = HUB.links.filter(a => nav.contains(a)), REST = 72;
   const stacked = () => matchMedia('(width < 700px), (max-aspect-ratio: 1/1)').matches; // phones and upright tablets
   const faces = { website: clip.querySelector('.face') };
-  const inside = { desktop: '<img src="img/feed-d.webp" alt=""><b></b>', phone: '<img src="img/feed-m.webp" alt=""><b></b>', resume: '<img src="img/resume.webp" alt="">', portfolio: `<img src="img/port-${HUB.small() ? 'm' : 'd'}.webp" alt="">` };
+  const inside = { mobile: '<img src="img/site-m.webp" alt="">', desktop: '<img src="img/feed-d.webp" alt=""><b></b>', phone: '<img src="img/feed-m.webp" alt=""><b></b>', resume: '<img src="img/resume.webp" alt="">', portfolio: `<img src="img/port-${HUB.small() ? 'm' : 'd'}.webp" alt="">` };
   let now = 'website', wait, tour;
   nav.classList.toggle('few', places.length < 4);
   const face = id => faces[id] ||= inside[id] && (() => { const d = document.createElement('div'); d.className = 'face'; d.innerHTML = inside[id]; clip.append(d); d.offsetWidth; return d; })();
@@ -16,7 +16,7 @@
     if (id === now) return; now = id;
     const f = face(id); // the page lifting apart has no face of its own
     for (const k in faces) faces[k]?.classList.toggle('on', f ? faces[k] === f : k === 'website');
-    stage.dataset.is = id;
+    stage.dataset.is = id === 'mobile' ? 'phone' : id; // the same shape
     places.forEach(a => a.classList.toggle('on', a.dataset.go === id));
     const li = places.find(a => a.dataset.go === id)?.closest('li');
     glass.style.opacity = li ? 1 : 0;

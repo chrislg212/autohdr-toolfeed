@@ -165,7 +165,7 @@ window.HUB = (() => {
     front.back(id);
     const a = reopen() || links.find(l => l.dataset.go === id);
     mark();
-    if (calm.matches || !a || !shot(id)) { document.documentElement.classList.remove('back'); return; }
+    if (calm.matches || !a || !shot(id)) { document.documentElement.classList.remove('back'); if (id === 'mobile') a?.focus({ preventScroll: true, focusVisible: false }); return; }
     await flight(id, from(a), { back: true, ms: 560 });
     a.focus({ preventScroll: true, focusVisible: false });
   }
