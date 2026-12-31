@@ -10,27 +10,29 @@
 .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; pointer-events: none; -webkit-user-drag: none; }
 .cmp .line { transition: opacity .3s; } .cmp.rest:not(.lit) .line { background: none; box-shadow: none; } @media (hover: hover) { .cmp.rest:not(:hover, .lit) .line { opacity: 0; } } @media (hover: none) { .cmp .line b { top: 88%; } } .cmp .line b { margin-left: calc(-22px + (50 - var(--x)) * .56px); }
 
-/* Six steps, one at a time. The light leaves the title, turns down the middle and wakes each step as you reach it. */
-.steps { --fall: clamp(96px, 21svh, 230px); padding: clamp(26px, 4.5svh, 48px) var(--edge) 0; text-align: center; }
-.steps ol { list-style: none; padding: 0; }
-.steps li { position: relative; padding-top: calc(var(--fall) + 20px); margin-top: 26px; } .steps li:first-child { --fall: clamp(126px, 28svh, 300px); margin-top: 0; }
-.steps li::before, .steps li::after, .steps ol::before, .steps ol::after { content: ""; position: absolute; background: #ffffff24; }
-.steps li::before, .steps li::after { left: calc(50% - 1px); top: 0; width: 2px; height: var(--fall); }
-.steps li::after { background: var(--cyan); box-shadow: 0 0 14px #30d4f199; transform-origin: 0 0; transition: scale .7s var(--light); }
-.steps ol { position: relative; } .steps ol::before, .steps ol::after { left: 0; right: 50%; top: 0; height: 2px; }
-.steps ol::after { background: var(--cyan); box-shadow: 0 0 14px #30d4f199; transform-origin: 0 0; transition: scale .65s .15s cubic-bezier(.6, 0, .8, .6); }
-.steps li:first-child::after { transition: scale .45s .75s var(--out); }
-.steps h3 { font-size: clamp(34px, 3.9vw, 72px); line-height: 1.06; transition: color .5s .3s; }
-.steps p { max-width: 30em; margin: 12px auto 0; font-size: clamp(19px, 1.5vw, 27px); line-height: 1.35; color: var(--soft); text-wrap: balance; transition: opacity .5s .4s, translate .7s .4s var(--out); }
-.steps li:first-child :is(h3, p) { transition-delay: .95s; }
-.steps.dark ol::after { scale: 0 1; } .steps .dark::after { scale: 1 0; } .steps .dark h3 { color: #6f7e82; } .steps .dark p { opacity: 0; translate: 0 14px; }
+/* Four steps on one line. The light runs along it once; the words never wait for it. */
+.steps { padding: clamp(30px, 6svh, 64px) 0 clamp(20px, 9svh, 96px); }
+.steps ol { --gap: clamp(24px, 3vw, 56px); list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); padding: 6px var(--edge) 0; }
+.steps li { position: relative; padding-top: 30px; } .steps li:nth-child(2) { --i: 1; } .steps li:nth-child(3) { --i: 2; } .steps li:nth-child(4) { --i: 3; --gap: 0px; }
+.steps li::before, .steps li::after { content: ""; position: absolute; left: 0; top: 0; width: calc(100% + var(--gap)); height: 2px; background: #ffffff24; }
+.steps li::after { background: var(--cyan); box-shadow: 0 0 14px #30d4f199; transform-origin: 0 0; transition: scale .28s calc(.3s + var(--i, 0) * .28s) linear; }
+.steps h3::before { content: ""; position: absolute; z-index: 1; left: 0; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px #30d4f1b3; transition: background-color .2s calc(.3s + var(--i, 0) * .28s), box-shadow .2s calc(.3s + var(--i, 0) * .28s); }
+.steps.dark li::after { scale: 0 1; } .steps.dark h3::before { background: #4b585b; box-shadow: none; }
+.steps h3 { font-size: clamp(21px, 2vw, 38px); line-height: 1.12; }
+.steps p { max-width: 17em; margin-top: 10px; font-size: clamp(17px, 1.3vw, 25px); line-height: 1.38; color: var(--soft); text-wrap: pretty; }
+/* On a phone the line runs off the edge and the next step shows beside the first: swipe along it. */
+@media (width < 700px) {
+  .steps { padding-bottom: 0; }
+  .steps ol { grid-template-columns: repeat(4, 68vw); overflow: auto hidden; scroll-snap-type: x proximity; scroll-padding-left: var(--edge); scrollbar-width: none; overscroll-behavior-x: contain; } .steps ol::-webkit-scrollbar { display: none; }
+  .steps li { scroll-snap-align: start; } .steps h3 { font-size: 27px; } .steps p { font-size: 19px; }
+}
+
 /* The idea that went is small and faded, the one that stayed is large and lit. Nothing to drag. */
-.turn { display: grid; grid-template-columns: 1fr 1.5fr; align-items: end; gap: clamp(20px, 3vw, 56px); width: min(100%, 118svh); margin: clamp(26px, 5svh, 52px) auto 0; text-align: left; }
-.turn figcaption { margin-bottom: 12px; font-size: clamp(19px, 1.5vw, 27px); line-height: 1.2; letter-spacing: -.02em; color: #93a2a6; }
+.turn { display: grid; gap: 30px; margin: 24px 0 14px; }
+.turn span { display: block; margin-bottom: 12px; font-size: clamp(19px, 1.5vw, 27px); line-height: 1.2; letter-spacing: -.02em; color: #93a2a6; }
 .turn img { display: block; width: 100%; height: auto; aspect-ratio: 2400 / 1190; object-fit: cover; object-position: 0 0; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff26; }
-.gone img { opacity: .72; filter: saturate(.4); }
-.kept figcaption { font-size: clamp(24px, 2.1vw, 38px); color: #fff; } .kept img { border-radius: 16px; box-shadow: 0 0 0 1.5px var(--cyan), 0 0 44px -6px #30d4f166; }
-@media (width < 700px) { .turn { grid-template-columns: 1fr; gap: 30px; } .gone { width: 76%; } }
+.gone { width: 76%; } .gone img { opacity: .72; filter: saturate(.4); }
+.kept span { font-size: clamp(24px, 2.1vw, 38px); color: #fff; } .kept img { border-radius: 16px; box-shadow: 0 0 0 1.5px var(--cyan), 0 0 44px -6px #30d4f166; }
 
 .says { display: grid; gap: 4px; }
 .says button { position: relative; text-align: left; padding: 10px 0 10px 18px; font-size: clamp(18px, 1.2vw, 25px); line-height: 1.4; color: #93a2a6; transition: color .3s; text-wrap: pretty; }
@@ -48,10 +50,10 @@
   .decide { display: grid; grid-template-columns: minmax(290px, 30vw) 1fr; column-gap: 4vw; padding: 0 var(--edge); }
   .decide article { grid-column: 1; min-height: 84svh; display: flex; flex-direction: column; justify-content: center; }
   .decide h3 { font-size: clamp(30px, 3vw, 54px); line-height: 1.06; margin-bottom: 20px; }
-  .sheet { grid-column: 2; grid-row: 1 / 8; position: sticky; top: 0; height: 100svh; align-self: start; }
-  .sheet .cmp { display: none; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: var(--w); height: var(--h); aspect-ratio: auto; opacity: 0; pointer-events: none; transition: opacity .3s, width .75s var(--move), height .75s var(--move), --x .8s var(--light); }
+  .sheet { grid-column: 2; grid-row: 1 / 9; position: sticky; top: 0; height: 100svh; align-self: start; }
+  .sheet figure { display: none; margin: 0; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: var(--w); height: var(--h); aspect-ratio: auto; opacity: 0; pointer-events: none; transition: opacity .3s, width .75s var(--move), height .75s var(--move), --x .8s var(--light); }
   .sheet { --a: 1.6442; --h: min(80svh, 58vw / var(--a)); --w: calc(var(--h) * var(--a)); } .sheet.tall { --a: .554; --h: 84svh; }
-  .sheet .cmp.near { display: block; } .sheet .cmp.on { opacity: 1; z-index: 1; pointer-events: auto; } .sheet .cmp.held { transition: none; }
+  .sheet .near { display: block; } .sheet .turn.near { display: grid; grid-template-columns: 1fr 1.5fr; align-items: end; align-content: center; gap: clamp(20px, 2vw, 40px); } .sheet .gone { width: auto; } .sheet .on { opacity: 1; z-index: 1; pointer-events: auto; } .sheet .cmp.held { transition: none; }
 }
 @media (width < 900px) {
   .says .big { display: none; }
